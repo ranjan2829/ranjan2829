@@ -6,9 +6,7 @@
 export const site = {
   name: "Ranjan",
   url: "https://heyranjan.com",
-  email: "ranjan.shitole3129@gmail.com",
-  phone: "+917387792437",
-  phoneDisplay: "+91 73877 92437",
+  email: "heyranjanx@gmail.com",
   locations: ["Dubai, UAE", "Pune, India"],
   /** Published Google Doc. `?embedded=true` is appended for the iframe only. */
   resume:
