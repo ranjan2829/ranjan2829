@@ -160,13 +160,7 @@ export default async function Home() {
 
       <Section id="contact" label="Contact">
         <div className="grid gap-x-8 gap-y-8 pt-5 lg:grid-cols-[15rem_minmax(0,1fr)]">
-          <div>
-            <p className="max-w-[28ch] text-pretty">Goes straight to my inbox. Or write from your own mail:</p>
-            <ul className="mt-4 space-y-3">
-              <li><a href={`https://mail.google.com/mail/?view=cm&to=${site.email}`} {...out} className="link">Open in Gmail</a></li>
-              <li><a href={`mailto:${site.email}`} className="link">Open mail app</a></li>
-            </ul>
-          </div>
+          <p><a href={`mailto:${site.email}`} className="link">{site.email}</a></p>
           <ContactForm />
         </div>
       </Section>

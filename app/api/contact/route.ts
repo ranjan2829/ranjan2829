@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { validateContact } from "@/lib/contact";
+import { findEmail, messageProblem } from "@/lib/contact";
 import { site } from "@/lib/site";
 
 const FROM = process.env.CONTACT_FROM ?? "Portfolio <contact@heyranjan.com>";
@@ -25,7 +25,7 @@ function limited(ip: string) {
 }
 
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
-const fail = (error: string, status: number, fields?: object) => NextResponse.json({ error, fields }, { status });
+const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
 
 export async function POST(request: Request) {
   // Only this site's own pages may post here.
@@ -49,10 +49,9 @@ export async function POST(request: Request) {
   // Hidden field people never see. Report success so bots learn nothing.
   if (text(body.website)) return NextResponse.json({ ok: true });
 
-  // Names go into the subject line, so collapse any line breaks.
-  const input = { name: text(body.name).replace(/\s+/g, " "), email: text(body.email), message: text(body.message) };
-  const fields = validateContact(input);
-  if (Object.keys(fields).length > 0) return fail("Check the highlighted fields.", 400, fields);
+  const message = text(body.message);
+  const problem = messageProblem(message);
+  if (problem) return fail(problem, 400);
 
   const key = process.env.RESEND_API_KEY;
   if (!key) {
@@ -70,10 +69,10 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         from: FROM,
         to: [TO],
-        reply_to: input.email,
-        subject: `Portfolio message from ${input.name}`,
+        reply_to: findEmail(message),
+        subject: "New message from heyranjan.com",
         // Plain text only, so nothing a visitor types can render as markup.
-        text: `${input.message}\n\n--\n${input.name}\n${input.email}\nSent from ${site.url}`,
+        text: message,
       }),
       signal: AbortSignal.timeout(10_000),
     });

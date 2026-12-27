@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 const styles = {
   solid: "h-11 bg-ink px-5 text-paper hover:bg-pencil",
   outline: "h-11 border border-ink/25 px-5 hover:border-ink hover:bg-ink hover:text-paper",
-  small: "h-8 border border-ink/25 px-3 text-sm hover:border-ink hover:bg-ink hover:text-paper",
 };
 
 export const button = (style: keyof typeof styles, className?: string) =>
