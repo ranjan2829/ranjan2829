@@ -1,9 +1,10 @@
+import { site } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import { JetBrains_Mono, Host_Grotesk } from "next/font/google";
 import "./globals.css";
 import React from "react";
 
-const text = Schibsted_Grotesk({ subsets: ["latin"], variable: "--face-text", display: "swap" });
+const text = Host_Grotesk({ subsets: ["latin"], variable: "--face-text", display: "swap" });
 const code = JetBrains_Mono({ subsets: ["latin"], variable: "--face-code", display: "swap" });
 
 const SITE = "https://heyranjan.com";
@@ -72,7 +73,7 @@ const personSchema = {
   name: "Ranjan",
   url: SITE,
   jobTitle: "AI Infrastructure Engineer",
-  email: "mailto:ranjan.shitole3129@gmail.com",
+  email: `mailto:${site.email}`,
   sameAs: [
     "https://github.com/ranjan2829",
     "https://www.linkedin.com/in/ranjan2829/",

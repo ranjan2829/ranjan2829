@@ -1,34 +1,26 @@
 /** The name in solid type, with a program printed inside the letters. */
-const box = { x: 6.5, y: 0, width: 337.8, height: 99 };
+const box = { x: 5.1, width: 274.3, height: 93 };
+const baseline = 70.9;
+const size = 6;
+const line = size * 1.25;
 
-function Lettering({ word, program, size, className }: { word: string; program: string; size: number; className: string }) {
-  const clip = `name-${size}`;
-  const line = size * 1.25;
+export function CodePortrait({ word, source, className }: { word: string; source: string; className?: string }) {
+  const program = source.replace(/\s+/g, " ");
   const columns = Math.ceil(box.width / (size * 0.6)) + 1;
   const rows = Array.from({ length: Math.ceil(box.height / line) }, (_, row) => program.slice(row * columns, (row + 1) * columns));
-  const type = { fontFamily: "var(--face-text)", fontWeight: 800, fontSize: 100 };
+  const type = { fontFamily: "var(--face-text)", fontWeight: 700, fontSize: 100, letterSpacing: -5 };
 
   return (
-    <svg aria-hidden viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`} className={`w-full select-none ${className}`}>
-      <clipPath id={clip}>
-        <text y={79.5} style={type}>{word}</text>
+    <svg aria-hidden viewBox={`${box.x} 0 ${box.width} ${box.height}`} className={className}>
+      <clipPath id="name-clip">
+        <text y={baseline} style={type}>{word}</text>
       </clipPath>
-      <text y={79.5} style={type} fill="var(--ink)">{word}</text>
-      <g clipPath={`url(#${clip})`} fill="var(--print)" style={{ fontFamily: "var(--face-code)", fontSize: size, whiteSpace: "pre" }}>
+      <text y={baseline} style={type} fill="var(--ink)">{word}</text>
+      <g clipPath="url(#name-clip)" fill="var(--print)" style={{ fontFamily: "var(--face-code)", fontSize: size, whiteSpace: "pre" }}>
         {rows.map((text, row) => (
-          <text key={row} x={box.x} y={(row + 1) * line}>{text}</text>
+          <text key={row} x={box.x} y={(row + 1) * line} className="print-line" style={{ animationDelay: `${200 + row * 55}ms` }}>{text}</text>
         ))}
       </g>
     </svg>
-  );
-}
-
-export function CodePortrait({ word, source }: { word: string; source: string }) {
-  const program = source.replace(/\s+/g, " ");
-  return (
-    <>
-      <Lettering word={word} program={program} size={5.5} className="sm:hidden" />
-      <Lettering word={word} program={program} size={2.9} className="hidden sm:block" />
-    </>
   );
 }

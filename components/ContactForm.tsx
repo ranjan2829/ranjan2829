@@ -1,12 +1,20 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { CopyEmail } from "@/components/CopyEmail";
+import { button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/field";
 import { contactLimits, validateContact, type ContactErrors, type ContactInput } from "@/lib/contact";
 import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "failed";
 const FIELDS = ["name", "email", "message"] as const;
+
+const starters = [
+  { label: "A role", text: "Hi Ranjan, we are hiring for " },
+  { label: "A project", text: "Hi Ranjan, I would like help building " },
+  { label: "A question", text: "Hi Ranjan, quick question about " },
+];
 
 /** Sends straight to Ranjan's inbox; replies go back to the visitor's address. */
 export function ContactForm() {
@@ -19,6 +27,15 @@ export function ContactForm() {
     setErrors(next);
     const first = FIELDS.find((field) => next[field]);
     if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+  };
+
+  /** Put an opening line in the message, unless one is already being written. */
+  const start = (text: string) => {
+    const message = formRef.current?.querySelector<HTMLTextAreaElement>('[name="message"]');
+    if (!message) return;
+    if (!message.value.trim() || starters.some((starter) => starter.text.trim() === message.value.trim())) message.value = text;
+    message.focus();
+    message.setSelectionRange(message.value.length, message.value.length);
   };
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -56,10 +73,13 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="border-t border-ink pt-6">
-        <p className="text-2xl font-semibold tracking-tight">Message sent.</p>
-        <p className="mt-2 text-soft">It is in my inbox. I will reply to the address you gave.</p>
-        <button type="button" onClick={() => setStatus("idle")} className="link mt-6">
+      <div role="status" className="border border-ink p-6 sm:p-8">
+        <svg aria-hidden viewBox="0 0 24 24" className="size-8 text-pencil" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path d="M3 12.5 9.5 19 21 5.5" pathLength={1} className="tick" />
+        </svg>
+        <p className="mt-4 text-xl font-medium tracking-tight">Message sent.</p>
+        <p className="mt-1 text-soft">I will reply to the address you gave.</p>
+        <button type="button" onClick={() => setStatus("idle")} className={button("outline", "mt-6")}>
           Send another
         </button>
       </div>
@@ -81,29 +101,52 @@ export function ContactForm() {
       </p>
     );
 
+  const cell = "px-4 py-3 transition-colors focus-within:bg-[#fff] has-[input:focus,textarea:focus]:shadow-[inset_0_-2px_0_var(--pencil)] sm:px-5";
+
   return (
     <form
       ref={formRef}
       onSubmit={submit}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+          event.preventDefault();
+          event.currentTarget.requestSubmit();
+        }
+      }}
       noValidate
-      aria-label="Contact form"
-      className="relative flex flex-col gap-8"
+      aria-label="Message Ranjan"
+      className="relative border border-ink"
     >
-      <div className="grid gap-8 sm:grid-cols-2">
-        <div className="flex flex-col gap-1">
-          <Label htmlFor="contact-name">Name</Label>
+      <div className="flex items-center justify-between gap-4 border-b border-rule px-4 py-3 sm:px-5">
+        <p className="min-w-0 truncate">
+          <span className="text-soft">To</span> {site.email}
+        </p>
+        <CopyEmail email={site.email} />
+      </div>
+      <div className="grid border-b border-rule sm:grid-cols-2">
+        <div className={`${cell} border-b border-rule sm:border-b-0 sm:border-r`}>
+          <Label htmlFor="contact-name">Your name</Label>
           <Input {...describe("name")} autoComplete="name" maxLength={contactLimits.name} />
           {error("name")}
         </div>
-        <div className="flex flex-col gap-1">
-          <Label htmlFor="contact-email">Email</Label>
+        <div className={cell}>
+          <Label htmlFor="contact-email">Your email</Label>
           <Input {...describe("email")} type="email" autoComplete="email" maxLength={contactLimits.email} />
           {error("email")}
         </div>
       </div>
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="contact-message">Message</Label>
-        <Textarea {...describe("message")} rows={5} maxLength={contactLimits.message} />
+      <div className={cell}>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <Label htmlFor="contact-message">Message</Label>
+          <div className="flex flex-wrap gap-2">
+            {starters.map((starter) => (
+              <button key={starter.label} type="button" onClick={() => start(starter.text)} className={button("small")}>
+                {starter.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <Textarea {...describe("message")} maxLength={contactLimits.message} />
         {error("message")}
       </div>
 
@@ -113,24 +156,23 @@ export function ContactForm() {
         <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="flex flex-wrap items-center gap-4">
-        <button
-          type="submit"
-          aria-disabled={sending}
-          className="h-12 bg-ink px-7 font-medium text-paper transition-colors hover:bg-pencil aria-disabled:opacity-60"
-        >
-          {sending ? "Sending" : "Send message"}
+      <div className="flex items-center justify-between gap-4 border-t border-rule px-4 py-3 sm:px-5">
+        <div className="min-w-0 text-sm">
+          <p role="alert" className="text-alert">
+            {status === "failed" && (
+              <>
+                {problem}{" "}
+                <a href={`mailto:${site.email}`} className="font-medium underline underline-offset-4">
+                  Email me instead
+                </a>
+              </>
+            )}
+          </p>
+          {status !== "failed" && <p className="hidden text-soft [@media(hover:hover)]:block">⌘ or Ctrl + Enter to send</p>}
+        </div>
+        <button type="submit" aria-disabled={sending} className={button("solid", "ml-auto")}>
+          {sending ? "Sending" : "Send"} <span aria-hidden>→</span>
         </button>
-        <p role="alert" className="min-w-0 flex-1 text-sm text-alert">
-          {status === "failed" && (
-            <>
-              {problem}{" "}
-              <a href={`mailto:${site.email}`} className="font-medium underline underline-offset-4">
-                Email me instead
-              </a>
-            </>
-          )}
-        </p>
       </div>
     </form>
   );
