@@ -1,11 +1,11 @@
 import { site } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Host_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import React from "react";
 
-const text = Host_Grotesk({ subsets: ["latin"], variable: "--face-text", display: "swap" });
-const code = JetBrains_Mono({ subsets: ["latin"], variable: "--face-code", display: "swap" });
+const text = Geist({ subsets: ["latin"], variable: "--face-text", display: "swap" });
+const code = Geist_Mono({ subsets: ["latin"], variable: "--face-code", display: "swap" });
 
 const SITE = "https://heyranjan.com";
 
