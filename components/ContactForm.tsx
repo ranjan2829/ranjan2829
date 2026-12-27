@@ -48,7 +48,7 @@ export function ContactForm() {
   const panel = "relative flex min-h-80 flex-col items-center justify-between bg-ink p-6 text-center text-paper sm:p-10";
   const action =
     "group inline-flex h-12 shrink-0 cursor-pointer items-center gap-3 bg-paper px-6 font-medium text-ink transition-[background-color,color,transform] duration-200 hover:bg-pencil hover:text-paper focus-visible:outline-paper active:scale-[0.98]";
-  const large = "text-balance text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.25] tracking-[-0.025em]";
+  const large = "text-balance text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.25] tracking-[-0.035em]";
 
   if (status === "sent") {
     return (

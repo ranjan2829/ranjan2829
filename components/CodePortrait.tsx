@@ -1,6 +1,7 @@
 /** The name in solid type, with a program printed inside the letters. */
-const box = { x: 5.1, width: 274.3, height: 93 };
-const baseline = 70.9;
+// Measured from Geist Bold at 100px with -5px tracking.
+const box = { x: 7, width: 300.5, height: 88 };
+const baseline = 72.6;
 const size = 6;
 const line = size * 1.25;
 
