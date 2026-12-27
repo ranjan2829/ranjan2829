@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "Ranjan — Lead AI Infrastructure & Full-Stack Engineer";
@@ -7,30 +5,11 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Generated at build time so links shared to LinkedIn, X or Slack get a real
-// preview card: the name and the stakes on the left, the site's black hole on the right.
-export default async function Image() {
-  const poster = await readFile(join(process.cwd(), "public/blackhole-poster.jpg"));
-  const posterSrc = `data:image/jpeg;base64,${poster.toString("base64")}`;
-
+// preview card with the name and the stakes.
+export default function Image() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#000" }}>
-        <img
-          src={posterSrc}
-          alt=""
-          width={1008}
-          height={625}
-          style={{ position: "absolute", right: -120, top: 4, width: 1008, height: 625, objectFit: "cover" }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            background: "linear-gradient(90deg, #000 0%, rgba(0,0,0,0.92) 38%, rgba(0,0,0,0.35) 66%, rgba(0,0,0,0) 100%)",
-          }}
-        />
-
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#0f131a" }}>
         <div
           style={{
             position: "relative",
@@ -38,7 +17,7 @@ export default async function Image() {
             flexDirection: "column",
             justifyContent: "center",
             padding: "0 72px",
-            width: 860,
+            width: 1200,
             height: "100%",
           }}
         >
@@ -50,8 +29,8 @@ export default async function Image() {
               alignSelf: "flex-start",
               padding: "10px 18px",
               borderRadius: 999,
-              border: "1px solid #2c2c30",
-              background: "rgba(13,13,15,0.85)",
+              border: "1px solid #3d4859",
+              background: "#161b24",
               color: "#d2d2d7",
               fontSize: 20,
             }}
@@ -80,7 +59,7 @@ export default async function Image() {
             <div>Full-Stack Engineer</div>
           </div>
 
-          <div style={{ marginTop: 18, fontSize: 26, color: "#a1a1a6", lineHeight: 1.35, maxWidth: 640 }}>
+          <div style={{ marginTop: 18, fontSize: 26, color: "#a1a1a6", lineHeight: 1.35, maxWidth: 900 }}>
             Building the AI layer of a FINRA-regulated firm managing $5B in client assets.
           </div>
 
@@ -97,8 +76,8 @@ export default async function Image() {
                   whiteSpace: "nowrap",
                   padding: "0 16px",
                   borderRadius: 999,
-                  border: "1px solid #2c2c30",
-                  color: "#2997ff",
+                  border: "1px solid #3d4859",
+                  color: "#7fb0ff",
                   fontSize: 19,
                 }}
               >
@@ -107,7 +86,7 @@ export default async function Image() {
             ))}
           </div>
 
-          <div style={{ marginTop: 40, fontSize: 22, color: "#86868b" }}>heyranjan.com</div>
+          <div style={{ marginTop: 40, fontSize: 22, color: "#9aa5b5" }}>heyranjan.com</div>
         </div>
       </div>
     ),

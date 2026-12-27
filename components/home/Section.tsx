@@ -1,42 +1,38 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-/** Solid section that covers the fixed black hole beneath it. */
+/** Standard page section: one gutter, one rhythm. */
 export function Section({
   id,
   labelledBy,
   className,
-  wide,
   children,
 }: {
   id: string;
   labelledBy: string;
   className?: string;
-  /** Let the content run wider than the reading column. */
-  wide?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("relative isolate bg-background px-5 py-28 sm:px-8 lg:px-12 lg:py-40", className)}
+      className={cn("relative isolate bg-background px-5 py-16 sm:px-8 lg:px-12 lg:py-24", className)}
     >
-      <div className={cn("mx-auto w-full", wide ? "max-w-7xl" : "max-w-6xl")}>{children}</div>
+      <div className={"mx-auto w-full max-w-7xl"}>{children}</div>
     </section>
   );
 }
 
-/** Keynote-style header: a small eyebrow over a large, softly graded headline. */
+/** Left-aligned section header, so the eye keeps one edge all the way down the page. */
 export function SectionHeader({
-  index,
   eyebrow,
   id,
   title,
   sub,
   aside,
 }: {
-  index: string;
+  /** Context the title doesn't carry, such as the employer and dates. */
   eyebrow?: string;
   id: string;
   title: string;
@@ -44,23 +40,16 @@ export function SectionHeader({
   aside?: React.ReactNode;
 }) {
   return (
-    <header className="mx-auto mb-16 flex max-w-4xl flex-col items-center text-center lg:mb-20">
-      <p className="mb-5 font-mono text-[12px] uppercase tracking-[0.18em] text-muted">
-        <span className="tabular-nums text-accent">{index}</span>
-        {eyebrow && <span> · {eyebrow}</span>}
-      </p>
+    <header className="mb-10 max-w-3xl lg:mb-12">
+      {eyebrow && <p className="mb-3 text-[15px] font-medium text-accent">{eyebrow}</p>}
       <h2
         id={id}
-        className="text-balance bg-gradient-to-b from-foreground to-foreground/55 bg-clip-text pb-2 text-[clamp(2.5rem,6vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-transparent"
+        className="text-balance text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.04em]"
       >
         {title}
       </h2>
-      {sub && (
-        <p className="mt-5 max-w-2xl text-pretty text-[clamp(1.05rem,1.6vw,1.3rem)] leading-relaxed text-muted">
-          {sub}
-        </p>
-      )}
-      {aside && <div className="mt-6 text-sm text-muted">{aside}</div>}
+      {sub && <p className="mt-4 max-w-[62ch] text-pretty text-[17px] leading-relaxed text-muted">{sub}</p>}
+      {aside && <div className="mt-3 text-sm text-muted">{aside}</div>}
     </header>
   );
 }

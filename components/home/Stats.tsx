@@ -233,11 +233,9 @@ export function Stats() {
   return (
     <Section id="stats" labelledBy="stats-title">
       <SectionHeader
-        index="08"
-        eyebrow="By the numbers"
         id="stats-title"
         title="Shipping, every day."
-        sub="Live from GitHub and LeetCode. Hover a number."
+        sub="Live from GitHub and LeetCode."
       />
       <BlurFade inView>
         <div className="mb-4 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-card-border bg-card-border md:grid-cols-4">

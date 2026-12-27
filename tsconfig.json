@@ -30,8 +30,6 @@
   },
   "include": [
     "next-env.d.ts",
-    "wgsl-env.d.ts",
-    "webgpu-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",

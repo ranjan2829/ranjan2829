@@ -44,47 +44,44 @@
   }
 }
 
-/* Keynote palette: Apple's light gray / pure black grounds, hairline borders,
-   Apple link blue. Every text color clears WCAG AA on its ground. */
+/* Slate-blue ink and paper with one blue accent. Every text color clears WCAG AA on its ground. */
 :root {
-  --bg: #fbfbfd;
-  --fg: #1d1d1f;
+  --bg: #f5f7fa;
+  --fg: #131820;
   --card: #ffffff;
-  --card-border: #e5e5ea;
-  --card-hover: #d2d2d7;
-  --muted: #6e6e73;
+  --card-border: #dbe0e8;
+  --card-hover: #b9c2cf;
+  --muted: #566070;
 
-  --accent: #0066cc;
+  --accent: #1f57c9;
   --accent-cyan: #0e7490;
   --accent-green: #15803d;
   --accent-yellow: #a16207;
   --accent-red: #b91c1c;
 
-  --glow: rgba(0, 102, 204, 0.06);
+  --glow: rgba(31, 87, 201, 0.06);
 
 }
 
 .dark {
-  --bg: #000000;
-  --fg: #f5f5f7;
-  --card: #0d0d0f;
-  --card-border: #1d1d20;
-  --card-hover: #2c2c30;
-  --muted: #86868b;
+  --bg: #0f131a;
+  --fg: #edf0f5;
+  --card: #161b24;
+  --card-border: #262e3b;
+  --card-hover: #3d4859;
+  --muted: #9aa5b5;
 
-  --accent: #2997ff;
+  --accent: #7fb0ff;
   --accent-cyan: #67c6d9;
   --accent-green: #5bc489;
   --accent-yellow: #d9b45a;
   --accent-red: #e07a7a;
 
-  --glow: rgba(41, 151, 255, 0.10);
+  --glow: rgba(127, 176, 255, 0.07);
 }
 
 html {
   scroll-behavior: smooth;
-  /* Anchor targets clear the fixed navbar instead of hiding under it. */
-  scroll-padding-top: 6rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -190,116 +187,6 @@ body::before {
   z-index: 0;
 }
 
-/* Official vgpu optimized black hole. */
-.blackhole-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  /* Transparent so the poster below shows until the canvas paints its first
-     frame; the live render is opaque and covers it exactly. */
-  background: transparent;
-}
-
-/* A frame of the live black hole: covers WebGPU start-up on desktop, and stands
-   in where the renderer doesn't run (phones, reduced motion). */
-.blackhole-poster {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: #000 url("/blackhole-poster.jpg") right center / cover no-repeat;
-}
-
-@media (max-width: 1023px) {
-  /* Behind the name only: fade out before the body copy so small text keeps its contrast. */
-  .blackhole-poster {
-    opacity: 0.55;
-    background-position: 70% 15%;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 46%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 46%);
-  }
-
-  /* Dark type can't sit on a black photo; light mode on phones keeps its ground. */
-  html:not(.dark) .blackhole-poster {
-    display: none;
-  }
-}
-
-/* Once the hero has scrolled away every section covers the hole, so take it out
-   of layout: the renderer pauses itself when its canvas has no box. */
-.blackhole-page[data-hero-offscreen] .blackhole-bg,
-.blackhole-page[data-hero-offscreen] .blackhole-poster {
-  display: none;
-}
-
-.blackhole-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.blackhole-page {
-  isolation: isolate;
-  color: var(--fg);
-}
-
-@media (min-width: 1024px) {
-  html:has(.blackhole-page) body::before {
-    display: none;
-  }
-
-  .blackhole-page {
-    background: transparent;
-  }
-
-  /* Light: white rail so dark type stays readable over the hole. */
-  .blackhole-page::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(
-      90deg,
-      rgb(251, 251, 253) 0%,
-      rgba(251, 251, 253, 0.94) 28%,
-      rgba(251, 251, 253, 0.42) 50%,
-      transparent 66%
-    );
-  }
-
-  html.dark:has(.blackhole-page),
-  html.dark:has(.blackhole-page) body {
-    background: #000;
-    color: var(--fg);
-  }
-
-  html.dark .blackhole-page::after {
-    background: linear-gradient(
-      90deg,
-      rgb(0, 0, 0) 0%,
-      rgba(0, 0, 0, 0.92) 28%,
-      rgba(0, 0, 0, 0.4) 50%,
-      transparent 66%
-    );
-  }
-
-  .blackhole-page .card {
-    background: color-mix(in srgb, var(--card) 92%, transparent);
-    backdrop-filter: blur(16px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blackhole-bg {
-    display: none;
-  }
-}
-
 /*
   Entrance animation. Deliberately CSS rather than JS-driven: with
   animation-fill-mode:both it resolves to visible even if scripts never run,
@@ -335,6 +222,7 @@ body::before {
     margin: 14mm;
   }
 
+  html,
   body {
     background: #fff !important;
     color: #000 !important;
@@ -346,6 +234,14 @@ body::before {
 
   body * {
     visibility: hidden;
+  }
+
+  /* Hidden boxes still take up paper, so drop everything but the resume. */
+  main > section:not(#resume),
+  #resume header:not(#resume-sheet header),
+  nav,
+  .skip-link {
+    display: none !important;
   }
 
   #resume-sheet,
@@ -375,9 +271,13 @@ body::before {
     text-decoration: none;
   }
 
-  #resume-sheet article,
-  #resume-sheet section {
+  #resume-sheet li {
     break-inside: avoid;
+  }
+
+  /* Roles run longer than a page; let them flow and keep single points whole. */
+  #resume-sheet ol > li {
+    break-inside: auto;
   }
 }
 
@@ -455,33 +355,5 @@ body::before {
     100% {
       background-position: bottom center;
     }
-  }
-}
-
-/* Hero name: letters filled with a frame of the live black hole, drifting. */
-@keyframes name-pan {
-  from { background-position: 0% 50%; }
-  to { background-position: 100% 50%; }
-}
-
-.name-fill {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.18)), url("/blackhole-frame.jpg");
-  background-size: 100% 100%, 240% auto;
-  background-position: 0 0, 0% 50%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: name-pan 18s ease-in-out infinite alternate;
-}
-
-/* On black, lift the image's blacks so the letters read against the hole. */
-.dark .name-fill {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.58)), url("/blackhole-frame.jpg");
-  filter: drop-shadow(0 0 28px rgba(41, 151, 255, 0.28)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .name-fill {
-    animation: none;
   }
 }

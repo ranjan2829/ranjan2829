@@ -62,8 +62,7 @@ export function GigaBrainScene() {
   return (
     <Section id="gigabrain" labelledBy="gigabrain-title">
       <SectionHeader
-        index="05"
-        eyebrow={gigabrain.role}
+        eyebrow="GigaBrain, Feb 2025 to Jan 2026"
         id="gigabrain-title"
         title="Trading agents that hold their own keys."
         sub="LLM agents with wallet authority, executing live perpetuals trades on‑chain."
@@ -137,15 +136,14 @@ export function AllocationsScene() {
     pathColor: "#86868B",
     pathOpacity: 0.25,
     pathWidth: 2,
-    gradientStartColor: "#2997FF",
-    gradientStopColor: "#64D2FF",
+    gradientStartColor: "#5B93F5",
+    gradientStopColor: "#5B93F5",
   };
 
   return (
     <Section id="work" labelledBy="alloc-title">
       <SectionHeader
-        index="03"
-        eyebrow="Allocations · Feb 2026 — now · latest"
+        eyebrow="Allocations, Feb 2026 to now"
         id="alloc-title"
         title="AI for a firm trusted with $5B of its clients' money."
         sub="Streaming chat on Cerebras GLM-4.7 with Model Context Protocol tool calling over live fund, investor and banking data."
@@ -194,7 +192,7 @@ export function AllocationsScene() {
               </div>
             ))}
           </div>
-          <BorderBeam size={180} duration={12} colorFrom="#2997FF" colorTo="#64D2FF" />
+          <BorderBeam size={180} duration={12} colorFrom="#5B93F5" colorTo="#5B93F5" />
         </div>
       </BlurFade>
 
@@ -215,13 +213,11 @@ export function AllocationsScene() {
 /** Scene 5: the other projects, each in a Safari window on a 3D tilt card. */
 export function ProjectsScene() {
   return (
-    <Section id="projects" labelledBy="projects-title" wide>
+    <Section id="projects" labelledBy="projects-title">
       <SectionHeader
-        index="06"
-        eyebrow="Projects"
         id="projects-title"
         title="Shipped, live, and open source."
-        sub="Hover a card — it tilts in 3D."
+        sub="Side projects you can open, run or read."
       />
       <div className="grid gap-6 md:grid-cols-3">
         {showcase.map((p, i) => (
@@ -266,8 +262,6 @@ export function EngineeringScene() {
   return (
     <Section id="engineering" labelledBy="eng-title">
       <SectionHeader
-        index="07"
-        eyebrow="Engineering"
         id="eng-title"
         title="Low latency. High stakes."
         sub="Matching engines in C++, market-data SDKs from scratch."
@@ -277,7 +271,7 @@ export function EngineeringScene() {
           <NeonGradientCard
             borderRadius={24}
             borderSize={2}
-            neonColors={{ firstColor: "#2997FF", secondColor: "#BF5AF2" }}
+            neonColors={{ firstColor: "#5B93F5", secondColor: "#5B93F5" }}
             className="h-full"
           >
             <div className="flex h-full flex-col gap-5">
@@ -303,7 +297,7 @@ export function EngineeringScene() {
           <NeonGradientCard
             borderRadius={24}
             borderSize={2}
-            neonColors={{ firstColor: "#BF5AF2", secondColor: "#64D2FF" }}
+            neonColors={{ firstColor: "#5B93F5", secondColor: "#5B93F5" }}
             className="h-full"
           >
             <div className="flex h-full flex-col gap-5">

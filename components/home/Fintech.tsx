@@ -55,11 +55,9 @@ export function Fintech() {
   return (
     <Section id="fintech" labelledBy="fintech-title">
       <SectionHeader
-        index="02"
-        eyebrow="For fintech teams"
         id="fintech-title"
         title="Built for regulated money."
-        sub="What I bring to a team that moves other people's money — each one already shipped."
+        sub="What I bring to a team that moves other people's money. Each one has already shipped."
       />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {pillars.map(({ icon: Icon, title, body, where }, i) => (
@@ -67,8 +65,8 @@ export function Fintech() {
             <MagicCard
               className="h-full rounded-3xl"
               gradientColor={dark ? "#14243a" : "#e8f0fd"}
-              gradientFrom="#2997FF"
-              gradientTo="#64D2FF"
+              gradientFrom="#5B93F5"
+              gradientTo="#5B93F5"
               gradientOpacity={0.6}
             >
               <article className="flex h-full flex-col gap-4 p-7">

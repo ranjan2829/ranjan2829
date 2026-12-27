@@ -31,7 +31,7 @@ const links = [
   { href: site.socials.linkedin, label: "LinkedIn", icon: Linkedin, external: true },
   { href: site.socials.leetcode, label: "LeetCode", icon: Code2, external: true },
   { href: site.socials.twitter, label: "X", icon: Twitter, external: true },
-  { href: `mailto:${site.email}`, label: "Email", icon: Mail },
+  { href: "#contact", label: "Contact", icon: Mail },
 ];
 
 const iconButton =
@@ -54,15 +54,15 @@ export function SiteDock() {
           width="100%"
           height="100%"
           borderRadius={16}
-          backgroundOpacity={isDark ? 0.4 : 0.5}
-          displace={1.2}
+          backgroundOpacity={isDark ? 0.88 : 0.9}
+          displace={0.4}
           saturation={1.5}
           style={{ position: "absolute", inset: 0 }}
         />
       <Dock
         iconSize={40}
         iconMagnification={58}
-        className="relative mt-0 h-[58px] border-transparent bg-transparent backdrop-blur-none"
+        className="relative mt-0 h-[58px] border-card-border bg-card/90 backdrop-blur-none"
       >
         {links.map(({ href, label, icon: Icon, external }) => (
           <DockIcon key={label} className={cn(external && "hidden sm:flex")}>

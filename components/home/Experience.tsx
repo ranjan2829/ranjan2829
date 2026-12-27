@@ -26,8 +26,8 @@ const lastYear = (date: string) => date.match(/\d{4}/g)?.at(-1) ?? "";
 const card = "relative overflow-hidden rounded-3xl border border-card-border bg-card/70 p-6 backdrop-blur-xl md:p-8";
 
 function RoleCard({ role }: { role: Role }) {
-  // The current role opens in full; earlier ones show their top three wins.
-  const [open, setOpen] = useState(Boolean(role.isActive));
+  // Every role leads with its top three wins; the rest is one click away.
+  const [open, setOpen] = useState(false);
   const shown = open ? role.highlights : role.highlights.slice(0, 3);
   const hidden = role.highlights.length - shown.length;
 
@@ -71,7 +71,7 @@ function RoleCard({ role }: { role: Role }) {
         </button>
       )}
 
-      {role.isActive && <BorderBeam size={160} duration={10} colorFrom="#2997FF" colorTo="#30D158" />}
+      {role.isActive && <BorderBeam size={160} duration={10} colorFrom="#5B93F5" colorTo="#30D158" />}
     </article>
   );
 }
@@ -108,10 +108,8 @@ export function Experience() {
   ];
 
   return (
-    <Section id="experience" labelledBy="exp-title" className="pb-16 lg:pb-24">
+    <Section id="experience" labelledBy="exp-title">
       <SectionHeader
-        index="01"
-        eyebrow="Experience"
         id="exp-title"
         title="From quant desks to regulated fintech."
         sub="Six roles since 2024, newest first."

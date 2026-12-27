@@ -35,8 +35,6 @@ export function Stack() {
   return (
     <Section id="stack" labelledBy="stack-title">
       <SectionHeader
-        index="09"
-        eyebrow="Stack"
         id="stack-title"
         title="Everything it takes to ship."
         aside={

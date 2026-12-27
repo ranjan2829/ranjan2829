@@ -11,6 +11,7 @@ import FolderFloat from "@/components/reactbits/FolderFloat";
 import MetallicPaint from "@/components/reactbits/MetallicPaint";
 import { useTheme } from "@/components/ThemeProvider";
 import { site } from "@/lib/site";
+import { ContactForm } from "./ContactForm";
 
 const DUBAI: [number, number] = [25.2048, 55.2708];
 const PUNE: [number, number] = [18.5204, 73.8567];
@@ -94,26 +95,26 @@ export function Contact() {
       className="relative isolate overflow-hidden border-t border-card-border bg-background px-5 pb-36 pt-28 sm:px-8 lg:px-12"
     >
       <NoiseTexture className="-z-10 opacity-[0.35] dark:opacity-50" frequency={0.9} slope={0.12} />
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-7xl items-start gap-12 lg:grid-cols-2">
         <div className="flex flex-col gap-6">
-          <span className="font-mono text-xs tabular-nums text-accent">11</span>
           <h2
             id="contact-title"
-            className="text-balance text-[clamp(2.75rem,6vw,4.5rem)] font-semibold leading-[1] tracking-[-0.045em]"
+            className="text-balance text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.045em]"
           >
             Building agents that need to be trusted with real money?
           </h2>
           <p className="max-w-md text-[15px] leading-relaxed text-muted">
             I build that layer today for a firm managing $5B in client assets. Open to AI
-            infrastructure roles in Dubai or remote — email is the fastest way to reach me.
+            infrastructure roles in Dubai or remote. Write here and it lands in my inbox.
           </p>
+          <ContactForm />
           <div className="flex flex-wrap items-center gap-3">
             <ShimmerButton
               type="button"
               onClick={() => {
                 window.location.href = `mailto:${site.email}`;
               }}
-              shimmerColor="#2997FF"
+              shimmerColor="#5B93F5"
               shimmerDuration="4s"
               background={dark ? "rgba(17,17,19,1)" : "rgba(12,12,13,1)"}
               borderRadius="10px"
@@ -208,7 +209,7 @@ export function Contact() {
           <span>
             © {new Date().getFullYear()} {site.name}
           </span>
-          <span>Black hole rendered live with WebGPU</span>
+          <span>{site.locations.join(" · ")}</span>
         </div>
       </footer>
     </section>

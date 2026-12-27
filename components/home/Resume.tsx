@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { ExternalLink, Github, GraduationCap, Linkedin, Mail, MapPin, Phone, Printer } from "lucide-react";
+import React, { useState } from "react";
+import { ChevronDown, ExternalLink, Github, GraduationCap, Linkedin, Mail, MapPin, Phone, Printer } from "lucide-react";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { BorderBeam } from "@/components/magicui/border-beam";
 import { education, roles, summary } from "@/lib/resume";
@@ -30,17 +30,18 @@ const action =
 
 /** The resume as a designed, printable dossier — same content as the Google Doc. */
 export function Resume() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <Section id="resume" labelledBy="resume-title" wide>
+    <Section id="resume" labelledBy="resume-title">
       <SectionHeader
-        index="10"
-        eyebrow="Resume"
         id="resume-title"
         title="The one-page version."
-        sub="Everything above on a single page. Print it, or open the Google Doc."
+        sub="Everything above on a single sheet. Print it, or open the Google Doc."
       />
 
-      <BlurFade inView>
+      {/* Printing works from anywhere on the page, even before this has faded in. */}
+      <BlurFade inView className="print:transform-none! print:opacity-100! print:filter-none!">
         <article
           id="resume-sheet"
           className="relative overflow-hidden rounded-[28px] border border-card-border bg-card shadow-[0_40px_120px_-60px_rgba(0,0,0,0.55)]"
@@ -80,6 +81,16 @@ export function Resume() {
                 ))}
               </ul>
               <div className="flex flex-wrap gap-2 print:hidden">
+                <button
+                  type="button"
+                  onClick={() => setOpen((v) => !v)}
+                  aria-expanded={open}
+                  aria-controls="resume-body"
+                  className={cn(action, "bg-foreground text-background hover:text-background hover:opacity-90")}
+                >
+                  <ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} aria-hidden />
+                  {open ? "Hide full resume" : "Read full resume"}
+                </button>
                 <button type="button" onClick={() => window.print()} className={action}>
                   <Printer className="size-3.5" aria-hidden /> Print / PDF
                 </button>
@@ -90,7 +101,7 @@ export function Resume() {
             </div>
           </header>
 
-          <div className="relative grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div id="resume-body" className={cn("relative grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] print:grid", !open && "hidden")}>
             {/* Skills and education */}
             <aside className="flex flex-col gap-12 border-b border-card-border p-7 sm:p-10 lg:border-b-0 lg:border-r lg:p-12">
               <section>
@@ -173,7 +184,7 @@ export function Resume() {
             </section>
           </div>
 
-          <BorderBeam size={240} duration={16} colorFrom="#2997FF" colorTo="#64D2FF" />
+          <BorderBeam size={240} duration={16} colorFrom="#5B93F5" colorTo="#5B93F5" />
         </article>
       </BlurFade>
     </Section>

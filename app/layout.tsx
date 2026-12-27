@@ -75,12 +75,12 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfbfd" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f7fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f131a" },
   ],
 };
 
-// Default is dark, so the black hole reads as space. Light only if the visitor chose it.
+// Default is dark. Light only if the visitor chose it.
 const themeScript = `try{var t=localStorage.getItem('theme')==='light'?'light':'dark';var e=document.documentElement;e.classList.toggle('dark',t==='dark');e.style.colorScheme=t}catch(e){}`;
 
 const personSchema = {
