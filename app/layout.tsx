@@ -17,7 +17,7 @@ const mono = Geist_Mono({
   display: "swap",
 });
 
-const SITE = "https://ranjan2829.vercel.app";
+const SITE = "https://heyranjan.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
