@@ -103,7 +103,8 @@
     transition: color 200ms;
   }
 
-  .row .arrow {
+  .row .arrow,
+  .product .arrow {
     display: inline-block;
     transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
@@ -125,8 +126,20 @@
       color: var(--paper);
     }
 
-    .row:hover .arrow {
+    .row:hover .arrow,
+    .product:hover .arrow {
       transform: translate(4px, -4px);
+    }
+  }
+
+  /* A product preview leans in slightly under the pointer. */
+  .shot {
+    transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @media (hover: hover) {
+    .product:hover .shot {
+      transform: scale(1.03);
     }
   }
 

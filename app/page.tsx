@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ReactNode } from "react";
@@ -7,8 +8,27 @@ import { button } from "@/components/ui/button";
 import { education, roles } from "@/lib/resume";
 import { site } from "@/lib/site";
 import { skillGroups } from "@/lib/skills";
+import agentvault from "@/public/work/agentvault.webp";
+import ledgerfund from "@/public/work/ledgerfund.webp";
 
 const repo = "https://github.com/ranjan2829";
+
+const products = [
+  {
+    name: "LedgerFund",
+    href: "https://ledgerfundhq.com",
+    image: ledgerfund,
+    alt: "LedgerFund home page: Every currency. Always balanced.",
+    what: "A double-entry ledger for funds and fintechs. One API for balances, holds and payouts, a signed close every day, and live sync from Stripe and crypto wallets.",
+  },
+  {
+    name: "AgentVault",
+    href: "https://useagentvault.com",
+    image: agentvault,
+    alt: "AgentVault home page: One brain for all your AI agents.",
+    what: "Shared long-term memory for AI agents. Claude, GPT, Cursor and custom agents use one memory over MCP, REST or SDKs, and you can see who wrote what.",
+  },
+];
 
 const work = [
   {
@@ -94,7 +114,22 @@ export default async function Home() {
       </header>
 
       <Section id="work" label="Work">
-        <ul>
+        <ul className="grid gap-x-8 gap-y-12 pb-12 pt-8 md:grid-cols-2">
+          {products.map((item) => (
+            <li key={item.name} className="product relative">
+              <div className="overflow-hidden border border-rule">
+                <Image src={item.image} alt={item.alt} sizes="(min-width: 62rem) 29rem, (min-width: 48rem) 50vw, 100vw" className="shot w-full" />
+              </div>
+              <h3 className="mt-4 font-medium">
+                <a href={item.href} {...out} className="after:absolute after:inset-0">
+                  {item.name} <span aria-hidden className="arrow">↗</span>
+                </a>
+              </h3>
+              <p className="mt-1 text-pretty text-soft">{item.what}</p>
+            </li>
+          ))}
+        </ul>
+        <ul className="border-t border-rule">
           {work.map((item, i) => (
             <li key={item.name} className={`row py-5 ${i ? "border-t border-rule" : ""} ${columns}`}>
               <h3 className="font-medium">
