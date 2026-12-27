@@ -5,7 +5,7 @@
  */
 export const site = {
   name: "Ranjan",
-  url: "https://ranjan2829.vercel.app",
+  url: "https://heyranjan.com",
   email: "ranjan.shitole3129@gmail.com",
   phone: "+917387792437",
   phoneDisplay: "+91 73877 92437",

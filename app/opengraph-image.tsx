@@ -107,7 +107,7 @@ export default async function Image() {
             ))}
           </div>
 
-          <div style={{ marginTop: 40, fontSize: 22, color: "#86868b" }}>ranjan2829.vercel.app</div>
+          <div style={{ marginTop: 40, fontSize: 22, color: "#86868b" }}>heyranjan.com</div>
         </div>
       </div>
     ),
