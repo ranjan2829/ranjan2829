@@ -1,359 +1,85 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
-
-@theme {
-  --color-background: var(--bg);
-  --color-foreground: var(--fg);
-  --color-card: var(--card);
-  --color-card-border: var(--card-border);
-  --color-card-hover: var(--card-hover);
-  --color-muted: var(--muted);
-  /* shadcn-style names the Magic UI components use */
-  --color-border: var(--card-border);
-  --color-input: var(--card-border);
-  --color-muted-foreground: var(--muted);
-  --color-primary-foreground: var(--bg);
-  --color-accent-foreground: var(--fg);
-  --color-accent: var(--accent);
-  --color-accent-cyan: var(--accent-cyan);
-  --color-accent-green: var(--accent-green);
-  --color-accent-yellow: var(--accent-yellow);
-  --color-accent-red: var(--accent-red);
-
-  --font-display: var(--font-geist), ui-sans-serif, sans-serif;
-  --font-name: var(--font-geist), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-}
-
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
-}
-
-/* Slate-blue ink and paper with one blue accent. Every text color clears WCAG AA on its ground. */
+/* Warm paper, near-black ink, and one blue pencil for anything you can act on. */
 :root {
-  --bg: #f5f7fa;
-  --fg: #131820;
-  --card: #ffffff;
-  --card-border: #dbe0e8;
-  --card-hover: #b9c2cf;
-  --muted: #566070;
-
-  --accent: #1f57c9;
-  --accent-cyan: #0e7490;
-  --accent-green: #15803d;
-  --accent-yellow: #a16207;
-  --accent-red: #b91c1c;
-
-  --glow: rgba(31, 87, 201, 0.06);
-
+  --paper: #fbf9f4;
+  --ink: #1b1916;
+  --soft: #69635a;
+  --faint: #ddd7cb;
+  --rule: #ddd7cb;
+  --pencil: #1d3fd0;
+  --alert: #b3261e;
 }
 
-.dark {
-  --bg: #0f131a;
-  --fg: #edf0f5;
-  --card: #161b24;
-  --card-border: #262e3b;
-  --card-hover: #3d4859;
-  --muted: #9aa5b5;
-
-  --accent: #7fb0ff;
-  --accent-cyan: #67c6d9;
-  --accent-green: #5bc489;
-  --accent-yellow: #d9b45a;
-  --accent-red: #e07a7a;
-
-  --glow: rgba(127, 176, 255, 0.07);
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-rule: var(--rule);
+  --color-pencil: var(--pencil);
+  --color-alert: var(--alert);
+  --font-text: var(--face-text), system-ui, sans-serif;
+  --font-code: var(--face-code), ui-monospace, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  background-color: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-display), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-feature-settings: "kern", "liga", "calt";
-  text-rendering: optimizeLegibility;
-  overflow-x: hidden;
-}
-
-::selection {
-  background: var(--accent);
-  color: var(--bg);
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* Only show focus rings for keyboard users, not mouse clicks. */
-:focus:not(:focus-visible) {
-  outline: none;
-}
-
-.skip-link {
-  position: absolute;
-  left: 50%;
-  top: 0.75rem;
-  transform: translate(-50%, -200%);
-  z-index: 100;
-  padding: 0.5rem 1rem;
-  border-radius: 9999px;
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  color: var(--fg);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  transition: transform 0.2s ease;
-}
-
-.skip-link:focus {
-  transform: translate(-50%, 0);
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--card-border);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 14px;
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-/* Lift only on devices that actually have a hover-capable pointer —
-   on touch, :hover sticks after tap and leaves cards stuck mid-animation. */
-@media (hover: hover) {
-  .card-interactive:hover {
-    border-color: var(--card-hover);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.18);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
   }
 
-  .dark .card-interactive:hover {
-    box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
-  }
-}
-
-/* Section eyebrow — the small label before each section heading. */
-.eyebrow {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(ellipse 80% 50% at 50% -20%, var(--glow), transparent);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/*
-  Entrance animation. Deliberately CSS rather than JS-driven: with
-  animation-fill-mode:both it resolves to visible even if scripts never run,
-  so hero content can never be stranded at opacity 0.
-*/
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.rise {
-  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@media (max-width: 640px) {
   body {
-    -webkit-tap-highlight-color: transparent;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--face-text), system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: var(--pencil);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pencil);
+    outline-offset: 3px;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-/*
-  Print: emit only the resume sheet, forced to black-on-white regardless of
-  the active theme. Without this, Cmd+P produces the entire dark page.
-*/
-@media print {
-  @page {
-    margin: 14mm;
-  }
+@utility link {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  transition: color 150ms, text-decoration-color 150ms;
 
-  html,
-  body {
-    background: #fff !important;
-    color: #000 !important;
-  }
-
-  body::before {
-    display: none !important;
-  }
-
-  body * {
-    visibility: hidden;
-  }
-
-  /* Hidden boxes still take up paper, so drop everything but the resume. */
-  main > section:not(#resume),
-  #resume header:not(#resume-sheet header),
-  nav,
-  .skip-link {
-    display: none !important;
-  }
-
-  #resume-sheet,
-  #resume-sheet * {
-    visibility: visible;
-  }
-
-  #resume-sheet {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    padding: 0 !important;
-    border: 0 !important;
-    background: #fff !important;
-    color: #000 !important;
-  }
-
-  /* Flatten themed text/borders to print-safe values. */
-  #resume-sheet * {
-    color: #000 !important;
-    border-color: #bbb !important;
-    background: transparent !important;
-  }
-
-  #resume-sheet a {
-    text-decoration: none;
-  }
-
-  #resume-sheet li {
-    break-inside: avoid;
-  }
-
-  /* Roles run longer than a page; let them flow and keep single points whole. */
-  #resume-sheet ol > li {
-    break-inside: auto;
+  &:hover {
+    color: var(--pencil);
+    text-decoration-color: currentcolor;
   }
 }
 
-/* Respect the OS "reduce motion" setting. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   *,
-  *::before,
-  *::after {
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    /* Must be zeroed too: with animation-fill-mode:both, a delay would
-       hold elements at their invisible start state. */
-    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Magic UI animations (from each component's registry entry) */
-@theme inline {
-  --animate-orbit: orbit calc(var(--duration)*1s) linear infinite;
-  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
-  --animate-shiny-text: shiny-text 8s infinite;
-  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
-
-  @keyframes shiny-text {
-    0%, 90%, 100% {
-      background-position: calc(-100% - var(--shiny-width)) 0;
-    }
-    30%, 60% {
-      background-position: calc(100% + var(--shiny-width)) 0;
-    }
-  }
-  @keyframes orbit {
-    0% {
-      transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg));
-    }
-    100% {
-      transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px)) rotate(calc((var(--angle) * -1deg) - 360deg));
-    }
-  }
-  @keyframes shimmer-slide {
-    to {
-      transform: translate(calc(100cqw - 100%), 0);
-    }
-  }
-  @keyframes spin-around {
-    0% {
-      transform: translateZ(0) rotate(0);
-    }
-    15%, 35% {
-      transform: translateZ(0) rotate(90deg);
-    }
-    65%, 85% {
-      transform: translateZ(0) rotate(270deg);
-    }
-    100% {
-      transform: translateZ(0) rotate(360deg);
-    }
-  }
-}
-
-/* Showcase components (from each registry entry) */
-@theme inline {
-  --animate-background-position-spin: background-position-spin 3000ms infinite alternate;
-
-  @keyframes background-position-spin {
-    0% {
-      background-position: top center;
-    }
-    100% {
-      background-position: bottom center;
-    }
   }
 }

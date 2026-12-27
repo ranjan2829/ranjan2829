@@ -3,16 +3,16 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const control =
-  "w-full rounded-lg border border-card-border bg-background px-3.5 text-base text-foreground transition-colors placeholder:text-muted hover:border-card-hover focus-visible:border-accent focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent/25 disabled:opacity-60 aria-invalid:border-accent-red aria-invalid:ring-accent-red/25";
+  "w-full border-0 border-b border-ink/40 bg-transparent px-0 text-lg text-ink transition-colors hover:border-ink focus-visible:border-pencil focus-visible:shadow-[0_1px_0_var(--pencil)] focus-visible:outline-none aria-invalid:border-alert";
 
 export function Input({ className, ...props }: React.ComponentProps<"input">) {
   return <input className={cn(control, "h-12", className)} {...props} />;
 }
 
 export function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
-  return <textarea className={cn(control, "min-h-36 resize-y py-3 leading-relaxed", className)} {...props} />;
+  return <textarea className={cn(control, "min-h-32 resize-y py-2.5 leading-relaxed", className)} {...props} />;
 }
 
 export function Label({ className, ...props }: React.ComponentProps<"label">) {
-  return <label className={cn("text-sm font-medium text-foreground", className)} {...props} />;
+  return <label className={cn("text-[15px] text-soft", className)} {...props} />;
 }

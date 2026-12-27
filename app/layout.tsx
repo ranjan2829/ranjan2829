@@ -1,32 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import React from "react";
-import { ThemeProvider } from "@/components/ThemeProvider";
 
-// One family for text and display, its mono for figures and labels.
-const display = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-});
-
-const mono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
+const text = Schibsted_Grotesk({ subsets: ["latin"], variable: "--face-text", display: "swap" });
+const code = JetBrains_Mono({ subsets: ["latin"], variable: "--face-code", display: "swap" });
 
 const SITE = "https://heyranjan.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Ranjan — AI Infrastructure & Full-Stack Engineer",
+    default: "Ranjan, AI Infrastructure & Full-Stack Engineer",
     template: "%s · Ranjan",
   },
   description:
-    "Ranjan — Lead AI Infrastructure & Full-Stack Engineer building the AI layer of a FINRA-regulated firm managing $5B in client assets: Model Context Protocol, agent execution safety, and on-chain execution.",
+    "Ranjan is a Lead AI Infrastructure & Full-Stack Engineer building the AI layer of a FINRA-regulated firm managing $5B in client assets: Model Context Protocol, agent execution safety, and on-chain execution.",
   keywords: [
     "Ranjan",
     "AI Infrastructure Engineer",
@@ -52,15 +41,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE,
     siteName: "Ranjan",
-    title: "Ranjan — AI Infrastructure & Full-Stack Engineer",
+    title: "Ranjan, AI Infrastructure & Full-Stack Engineer",
     description:
-      "Building the AI layer of a FINRA-regulated firm managing $5B in client assets — Model Context Protocol, agent execution safety, and on-chain execution.",
+      "Building the AI layer of a FINRA-regulated firm managing $5B in client assets: Model Context Protocol, agent execution safety, and on-chain execution.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ranjan — AI Infrastructure & Full-Stack Engineer",
+    title: "Ranjan, AI Infrastructure & Full-Stack Engineer",
     description:
-      "Building the AI layer of a FINRA-regulated firm managing $5B in client assets — Model Context Protocol, agent execution safety, and on-chain execution.",
+      "Building the AI layer of a FINRA-regulated firm managing $5B in client assets: Model Context Protocol, agent execution safety, and on-chain execution.",
     creator: "@manofsteel3129",
   },
   robots: {
@@ -74,14 +63,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f7fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f131a" },
-  ],
+  themeColor: "#fbf9f4",
 };
-
-// Default is dark. Light only if the visitor chose it.
-const themeScript = `try{var t=localStorage.getItem('theme')==='light'?'light':'dark';var e=document.documentElement;e.classList.toggle('dark',t==='dark');e.style.colorScheme=t}catch(e){}`;
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -105,21 +88,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${mono.variable}`}
-      suppressHydrationWarning
+      className={`${text.variable} ${code.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
       </head>
-      <body className="antialiased" suppressHydrationWarning>
-        <a href="#main" className="skip-link">
+      <body className="antialiased">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
           Skip to content
         </a>
-        <ThemeProvider>{children}</ThemeProvider>
+        {children}
       </body>
     </html>
   );

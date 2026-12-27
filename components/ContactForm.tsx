@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { Check, LoaderCircle, Send } from "lucide-react";
 import { Input, Label, Textarea } from "@/components/ui/field";
 import { contactLimits, validateContact, type ContactErrors, type ContactInput } from "@/lib/contact";
 import { site } from "@/lib/site";
@@ -57,15 +56,10 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="flex flex-col items-start gap-4 rounded-2xl border border-card-border bg-card p-6 sm:p-8">
-        <span className="flex size-11 items-center justify-center rounded-full bg-accent-green/15 text-accent-green">
-          <Check className="size-5" aria-hidden />
-        </span>
-        <div>
-          <p className="text-xl font-semibold tracking-tight">Message sent</p>
-          <p className="mt-1 text-muted">It is in my inbox. I will reply to the address you gave.</p>
-        </div>
-        <button type="button" onClick={() => setStatus("idle")} className="text-sm font-medium text-accent hover:underline">
+      <div role="status" className="border-t border-ink pt-6">
+        <p className="text-2xl font-semibold tracking-tight">Message sent.</p>
+        <p className="mt-2 text-soft">It is in my inbox. I will reply to the address you gave.</p>
+        <button type="button" onClick={() => setStatus("idle")} className="link mt-6">
           Send another
         </button>
       </div>
@@ -82,7 +76,7 @@ export function ContactForm() {
   });
   const error = (field: keyof ContactInput) =>
     errors[field] && (
-      <p id={`contact-${field}-error`} className="text-sm text-accent-red">
+      <p id={`contact-${field}-error`} className="text-sm text-alert">
         {errors[field]}
       </p>
     );
@@ -93,21 +87,21 @@ export function ContactForm() {
       onSubmit={submit}
       noValidate
       aria-label="Contact form"
-      className="relative flex flex-col gap-5 rounded-2xl border border-card-border bg-card p-6 sm:p-8"
+      className="relative flex flex-col gap-8"
     >
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="flex flex-col gap-2">
+      <div className="grid gap-8 sm:grid-cols-2">
+        <div className="flex flex-col gap-1">
           <Label htmlFor="contact-name">Name</Label>
           <Input {...describe("name")} autoComplete="name" maxLength={contactLimits.name} />
           {error("name")}
         </div>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1">
           <Label htmlFor="contact-email">Email</Label>
           <Input {...describe("email")} type="email" autoComplete="email" maxLength={contactLimits.email} />
           {error("email")}
         </div>
       </div>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1">
         <Label htmlFor="contact-message">Message</Label>
         <Textarea {...describe("message")} rows={5} maxLength={contactLimits.message} />
         {error("message")}
@@ -123,16 +117,11 @@ export function ContactForm() {
         <button
           type="submit"
           aria-disabled={sending}
-          className="inline-flex h-12 items-center gap-2 rounded-lg bg-foreground px-6 text-[15px] font-medium text-background transition-opacity hover:opacity-90 aria-disabled:opacity-60"
+          className="h-12 bg-ink px-7 font-medium text-paper transition-colors hover:bg-pencil aria-disabled:opacity-60"
         >
-          {sending ? (
-            <LoaderCircle className="size-4 animate-spin" aria-hidden />
-          ) : (
-            <Send className="size-4" aria-hidden />
-          )}
           {sending ? "Sending" : "Send message"}
         </button>
-        <p role="alert" className="min-w-0 flex-1 text-sm text-accent-red">
+        <p role="alert" className="min-w-0 flex-1 text-sm text-alert">
           {status === "failed" && (
             <>
               {problem}{" "}
