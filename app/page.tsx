@@ -39,8 +39,8 @@ function Work({ title, meta, children, aside }: { title: string; meta: string; c
 }
 
 export default async function Home() {
-  // The portrait is drawn with the text of the file that draws it.
-  const source = await readFile(join(process.cwd(), "components/CodePortrait.tsx"), "utf8");
+  // From the exchange engine repository; printed inside the name.
+  const source = await readFile(join(process.cwd(), "lib/me_order_book.cpp"), "utf8");
   const heading = "text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-none tracking-[-0.04em]";
 
   return (
@@ -63,8 +63,9 @@ export default async function Home() {
             {site.name}, Lead AI Infrastructure and Full-Stack Engineer
           </h1>
           <CodePortrait word={site.name} source={source} />
-          <p className="mt-3 text-[15px] text-soft">
-            Written in its own source code.<span className="hidden [@media(hover:hover)]:inline"> Move across it to read the program.</span>
+          <p className="mt-6 text-[15px] text-soft">
+            Filled with the code of{" "}
+            <a href="https://github.com/ranjan2829/High-Frequency-Trading-Exchange-Engine/blob/main/ExchangeMatchingEngine/EXCHANGE/matcher/me_order_book.cpp" {...out} className="link">a matching engine I wrote</a>.
           </p>
 
           <div className="mt-14 grid gap-x-16 gap-y-8 lg:mt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
