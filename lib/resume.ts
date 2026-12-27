@@ -16,6 +16,9 @@ export interface Role {
   /** Detail shown on expand and in the full resume. */
   highlights: string[];
   isActive?: boolean;
+  /** Company site, linked from the detail. */
+  site?: string;
+  href?: string;
 }
 
 export const summary =
@@ -25,6 +28,8 @@ export const roles: Role[] = [
   {
     title: "Lead AI Infrastructure & Full-Stack Engineer",
     company: "Allocations",
+    site: "Allocations",
+    href: "https://www.allocations.com",
     location: "Dubai, UAE",
     date: "Feb 2026 to now",
     description:
@@ -42,8 +47,10 @@ export const roles: Role[] = [
     isActive: true,
   },
   {
-    title: "SDE - I",
+    title: "SDE I",
     company: "Baven (GigaBrain)",
+    site: "GigaBrain",
+    href: "https://gigabrain.gg",
     location: "Pune, India",
     date: "Feb 2025 to Jan 2026",
     description: "Autonomous crypto trading agents with live on-chain execution authority.",

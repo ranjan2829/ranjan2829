@@ -30,19 +30,7 @@ const products = [
   },
 ];
 
-const work = [
-  {
-    name: "Allocations",
-    date: "2026 to now",
-    href: "https://www.allocations.com",
-    what: "The AI layer for a FINRA-regulated firm: an assistant over live fund, investor and banking data, the tools it can use, and the rules that keep it from quoting a stale balance. Also AllocationsX, the firm's trading platform for pre-IPO shares.",
-  },
-  {
-    name: "GigaBrain",
-    date: "2025 to 2026",
-    href: "https://gigabrain.gg",
-    what: "Agents that place live trades on Hyperliquid, Lighter and Polymarket from their own smart-contract wallets. I built the trading tools, the wallets, the checks on every order, and x402 payments in USDC between agents.",
-  },
+const projects = [
   {
     name: "Exchange engine",
     date: "C++20",
@@ -77,7 +65,7 @@ const columns = "grid gap-x-8 gap-y-1 grid-cols-[minmax(0,1fr)_auto] md:grid-col
 function Section({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-10 pb-20 lg:pb-28">
-      <h2 id={`${id}-title`} className="pb-6 text-center text-2xl font-medium tracking-[-0.025em]">{label}</h2>
+      <h2 id={`${id}-title`} className="pb-6 text-center text-2xl font-semibold tracking-[-0.035em]">{label}</h2>
       <div className="rule relative">{children}</div>
     </section>
   );
@@ -93,7 +81,7 @@ export default async function Home() {
         <h1 className="sr-only">{site.name}, AI and fintech engineer</h1>
         <CodePortrait word={site.name} source={source} className="w-56 lg:w-72" />
         <div>
-          <p className="mx-auto max-w-[38rem] text-balance text-[1.375rem] leading-[1.4] tracking-[-0.02em]">
+          <p className="mx-auto max-w-[38rem] text-balance text-[1.375rem] leading-[1.45] tracking-[-0.022em]">
             AI and fintech engineer. I lead AI infrastructure at{" "}
             <a href="https://www.allocations.com" {...out} className="link">Allocations</a>, a FINRA-regulated firm managing $5B
             in client assets. Before that I built trading agents that held their own wallets at{" "}
@@ -113,8 +101,8 @@ export default async function Home() {
         </div>
       </header>
 
-      <Section id="work" label="Work">
-        <ul className="grid gap-x-8 gap-y-12 pb-12 pt-8 md:grid-cols-2">
+      <Section id="products" label="Products">
+        <ul className="grid gap-x-8 gap-y-12 pt-8 md:grid-cols-2">
           {products.map((item) => (
             <li key={item.name} className="product relative">
               <div className="overflow-hidden border border-rule">
@@ -129,8 +117,39 @@ export default async function Home() {
             </li>
           ))}
         </ul>
-        <ul className="border-t border-rule">
-          {work.map((item, i) => (
+      </Section>
+
+      <Section id="experience" label="Experience">
+        {roles.map((role, i) => (
+          <details key={`${role.company}${role.date}`} className={i ? "border-t border-rule" : ""}>
+            <summary className={`py-5 transition-colors hover:text-pencil ${columns}`}>
+              <span className="font-medium">{role.company}</span>
+              <span className="order-3 col-span-2 md:order-none md:col-span-1">
+                {role.title}
+                <span className="block text-pretty text-soft">{role.description}</span>
+              </span>
+              <span className="flex items-start justify-end gap-3 whitespace-nowrap tabular-nums text-soft">
+                {role.date}
+                <span aria-hidden className="plus w-3 text-center text-ink">+</span>
+              </span>
+            </summary>
+            <ul className="max-w-[68ch] space-y-2 pb-8 md:ml-[15rem]">
+              {role.highlights.map((point) => (
+                <li key={point} className="text-pretty text-soft">{point}</li>
+              ))}
+              {role.href && (
+                <li className="pt-2">
+                  <a href={role.href} {...out} className="link">Visit {role.site}</a>
+                </li>
+              )}
+            </ul>
+          </details>
+        ))}
+      </Section>
+
+      <Section id="projects" label="Side projects">
+        <ul>
+          {projects.map((item, i) => (
             <li key={item.name} className={`row py-5 ${i ? "border-t border-rule" : ""} ${columns}`}>
               <h3 className="font-medium">
                 <a href={item.href} {...out} className="after:absolute after:inset-0">
@@ -150,26 +169,6 @@ export default async function Home() {
             </li>
           ))}
         </ul>
-      </Section>
-
-      <Section id="experience" label="Experience">
-        {roles.map((role, i) => (
-          <details key={`${role.company}${role.date}`} className={i ? "border-t border-rule" : ""}>
-            <summary className={`py-5 transition-colors hover:text-pencil ${columns}`}>
-              <span className="font-medium">{role.company}</span>
-              <span className="order-3 col-span-2 md:order-none md:col-span-1">{role.title}</span>
-              <span className="flex justify-end gap-3 whitespace-nowrap tabular-nums text-soft">
-                {role.date}
-                <span aria-hidden className="plus w-3 text-center text-ink">+</span>
-              </span>
-            </summary>
-            <ul className="max-w-[68ch] space-y-2 pb-8 md:ml-[15rem]">
-              {role.highlights.map((point) => (
-                <li key={point} className="text-pretty text-soft">{point}</li>
-              ))}
-            </ul>
-          </details>
-        ))}
       </Section>
 
       <Section id="education" label="Education">
