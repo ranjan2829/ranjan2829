@@ -1,0 +1,18 @@
+{
+  "name": "heyranjan-contact",
+  "main": "contact.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "contact.heyranjan.com", "custom_domain": true }],
+  "vars": { "TO": "heyranjanx@gmail.com" },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "heyranjanx@gmail.com",
+      "allowed_sender_addresses": ["contact@heyranjan.com"]
+    }
+  ],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "2829", "simple": { "limit": 5, "period": 60 } }],
+  "observability": { "enabled": true }
+}

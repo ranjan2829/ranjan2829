@@ -51,14 +51,14 @@ const work = [
 ];
 
 const out = { target: "_blank", rel: "noopener noreferrer" };
-const columns = "grid gap-x-8 gap-y-1 grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[15rem_minmax(0,1fr)_13rem]";
+const columns = "grid gap-x-8 gap-y-1 grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[13rem_minmax(0,1fr)_12rem]";
 
-/** One ledger section: its label in the margin, its entries across the page. */
+/** One ledger section: its label centred above its entries. */
 function Section({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="rule relative grid scroll-mt-4 gap-x-8 pb-16 lg:grid-cols-[10rem_minmax(0,1fr)] lg:pb-24">
-      <h2 id={`${id}-title`} className="pb-3 pt-5 font-medium">{label}</h2>
-      <div>{children}</div>
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-10 pb-20 lg:pb-28">
+      <h2 id={`${id}-title`} className="pb-6 text-center text-2xl font-medium tracking-[-0.025em]">{label}</h2>
+      <div className="rule relative">{children}</div>
     </section>
   );
 }
@@ -68,20 +68,20 @@ export default async function Home() {
   const source = await readFile(join(process.cwd(), "lib/me_order_book.cpp"), "utf8");
 
   return (
-    <main id="main" className="mx-auto max-w-[120rem] px-5 sm:px-8 lg:px-12">
-      <header className="grid gap-x-8 gap-y-8 pb-16 pt-8 lg:grid-cols-[27rem_minmax(0,1fr)] lg:pb-20 lg:pt-12">
+    <main id="main" className="mx-auto max-w-[62rem] px-5 sm:px-8">
+      <header className="flex flex-col items-center gap-8 pb-24 pt-16 text-center lg:pb-32 lg:pt-24">
         <h1 className="sr-only">{site.name}, AI and fintech engineer</h1>
-        <CodePortrait word={site.name} source={source} className="w-52 lg:w-60" />
+        <CodePortrait word={site.name} source={source} className="w-56 lg:w-72" />
         <div>
-          <p className="max-w-[38rem] text-pretty text-[1.375rem] leading-[1.4] tracking-[-0.02em]">
+          <p className="mx-auto max-w-[38rem] text-balance text-[1.375rem] leading-[1.4] tracking-[-0.02em]">
             AI and fintech engineer. I lead AI infrastructure at{" "}
             <a href="https://www.allocations.com" {...out} className="link">Allocations</a>, a FINRA-regulated firm managing $5B
             in client assets. Before that I built trading agents that held their own wallets at{" "}
             <a href="https://gigabrain.gg" {...out} className="link">GigaBrain</a>.
           </p>
           <p className="mt-4 text-soft">Dubai and Pune. Open to AI infrastructure roles in Dubai or remote.</p>
-          <nav aria-label="Primary" className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <span className="flex gap-3">
+          <nav aria-label="Primary" className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-5">
+            <span className="flex w-full justify-center gap-3">
               <a href="#contact" className={button("solid")}>Message me</a>
               <a href={site.resume} {...out} className={button("outline")}>Resume</a>
             </span>
@@ -94,15 +94,15 @@ export default async function Home() {
       </header>
 
       <Section id="work" label="Work">
-        <ul className="-mx-4">
+        <ul>
           {work.map((item, i) => (
-            <li key={item.name} className={`row px-4 py-5 ${i ? "border-t border-rule" : ""} ${columns}`}>
+            <li key={item.name} className={`row py-5 ${i ? "border-t border-rule" : ""} ${columns}`}>
               <h3 className="font-medium">
                 <a href={item.href} {...out} className="after:absolute after:inset-0">
                   {item.name} <span aria-hidden className="arrow">↗</span>
                 </a>
               </h3>
-              <p className="quiet order-3 col-span-2 max-w-[68ch] text-pretty lg:order-none lg:col-span-1">
+              <p className="quiet order-3 col-span-2 max-w-[68ch] text-pretty md:order-none md:col-span-1">
                 {item.what}
                 {item.code && (
                   <>
@@ -122,13 +122,13 @@ export default async function Home() {
           <details key={`${role.company}${role.date}`} className={i ? "border-t border-rule" : ""}>
             <summary className={`py-5 transition-colors hover:text-pencil ${columns}`}>
               <span className="font-medium">{role.company}</span>
-              <span className="order-3 col-span-2 lg:order-none lg:col-span-1">{role.title}</span>
+              <span className="order-3 col-span-2 md:order-none md:col-span-1">{role.title}</span>
               <span className="flex justify-end gap-3 whitespace-nowrap tabular-nums text-soft">
                 {role.date}
                 <span aria-hidden className="plus w-3 text-center text-ink">+</span>
               </span>
             </summary>
-            <ul className="max-w-[68ch] space-y-2 pb-8 lg:ml-[17rem]">
+            <ul className="max-w-[68ch] space-y-2 pb-8 md:ml-[15rem]">
               {role.highlights.map((point) => (
                 <li key={point} className="text-pretty text-soft">{point}</li>
               ))}
@@ -141,7 +141,7 @@ export default async function Home() {
         {education.map((item, i) => (
           <div key={item.title} className={`py-5 ${i ? "border-t border-rule" : ""} ${columns}`}>
             <span className="font-medium">{item.company}</span>
-            <span className="order-3 col-span-2 lg:order-none lg:col-span-1">{item.title}, {item.detail}</span>
+            <span className="order-3 col-span-2 md:order-none md:col-span-1">{item.title}, {item.detail}</span>
             <span className="text-right tabular-nums text-soft">{item.date}</span>
           </div>
         ))}
@@ -150,7 +150,7 @@ export default async function Home() {
       <Section id="tools" label="Tools">
         <dl>
           {skillGroups.map((group, i) => (
-            <div key={group.category} className={`grid gap-x-8 gap-y-1 py-4 lg:grid-cols-[15rem_minmax(0,1fr)] ${i ? "border-t border-rule" : "lg:pt-5"}`}>
+            <div key={group.category} className={`grid gap-x-8 gap-y-1 py-4 md:grid-cols-[13rem_minmax(0,1fr)] ${i ? "border-t border-rule" : "pt-5"}`}>
               <dt className="font-medium">{group.category}</dt>
               <dd className="text-pretty text-soft">{group.items.join(", ")}</dd>
             </div>
@@ -159,10 +159,8 @@ export default async function Home() {
       </Section>
 
       <Section id="contact" label="Contact">
-        <div className="grid gap-x-8 gap-y-8 pt-5 lg:grid-cols-[15rem_minmax(0,1fr)]">
-          <p><a href={`mailto:${site.email}`} className="link">{site.email}</a></p>
-          <ContactForm />
-        </div>
+        <ContactForm />
+        <p className="mt-6 text-center"><a href={`mailto:${site.email}`} className="link">{site.email}</a></p>
       </Section>
     </main>
   );
