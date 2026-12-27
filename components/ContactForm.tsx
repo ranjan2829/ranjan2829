@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { maxMessage, messageProblem } from "@/lib/contact";
+import { contactUrl, maxMessage, messageProblem } from "@/lib/contact";
 import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "failed";
@@ -28,7 +28,7 @@ export function ContactForm() {
 
     setStatus("sending");
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(contactUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message, website: String(data.get("website") ?? "") }),
@@ -45,10 +45,10 @@ export function ContactForm() {
     setStatus("failed");
   };
 
-  const panel = "relative flex min-h-80 flex-col justify-between bg-ink p-6 text-paper sm:p-8";
+  const panel = "relative flex min-h-80 flex-col items-center justify-between bg-ink p-6 text-center text-paper sm:p-10";
   const action =
     "group inline-flex h-12 shrink-0 cursor-pointer items-center gap-3 bg-paper px-6 font-medium text-ink transition-[background-color,color,transform] duration-200 hover:bg-pencil hover:text-paper focus-visible:outline-paper active:scale-[0.98]";
-  const large = "text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.25] tracking-[-0.025em]";
+  const large = "text-balance text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.25] tracking-[-0.025em]";
 
   if (status === "sent") {
     return (
@@ -59,7 +59,7 @@ export function ContactForm() {
           </svg>
           Sent. Thank you.
         </p>
-        <button type="button" onClick={() => setStatus("idle")} className={`${action} self-end`}>
+        <button type="button" onClick={() => setStatus("idle")} className={action}>
           Write another
         </button>
       </div>
@@ -88,7 +88,7 @@ export function ContactForm() {
         placeholder="Write me a message. Add your email if you want a reply."
         maxLength={maxMessage}
         onChange={() => problem && setProblem("")}
-        className={`${large} min-h-40 w-full resize-none bg-transparent caret-paper [field-sizing:content] placeholder:text-[#a39c8f] focus-visible:outline-none`}
+        className={`${large} min-h-40 w-full resize-none bg-transparent text-center caret-paper [field-sizing:content] placeholder:text-[#a39c8f] focus-visible:outline-none`}
       />
 
       {/* Honeypot: hidden from people and screen readers, tempting to bots. */}
@@ -97,7 +97,7 @@ export function ContactForm() {
         <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="mt-6 flex items-center justify-between gap-6">
+      <div className="mt-6 flex flex-col items-center gap-4">
         <p id="contact-problem" role="alert" className="min-w-0">
           {problem}{" "}
           {status === "failed" && problem && (

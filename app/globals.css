@@ -82,8 +82,20 @@
 @layer components {
   .row {
     position: relative;
-    background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 0 no-repeat;
-    transition: background-size 380ms cubic-bezier(0.2, 0.8, 0.2, 1), color 200ms;
+    isolation: isolate;
+    transition: color 200ms;
+  }
+
+  /* The ink reaches past the text, so words never touch its edge. */
+  .row::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 -1rem;
+    background: var(--ink);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .row .quiet {
@@ -98,8 +110,11 @@
 
   @media (hover: hover) {
     .row:hover {
-      background-size: 100% 100%;
       color: var(--paper);
+    }
+
+    .row:hover::before {
+      transform: none;
     }
 
     .row:hover .quiet {
