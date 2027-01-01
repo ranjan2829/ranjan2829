@@ -4,7 +4,9 @@ import { join } from "node:path";
 import type { ReactNode } from "react";
 import { CodePortrait } from "@/components/CodePortrait";
 import { ContactForm } from "@/components/ContactForm";
+import { Exchange } from "@/components/Exchange";
 import { button } from "@/components/ui/button";
+import { depth } from "@/lib/exchange";
 import { education, roles } from "@/lib/resume";
 import { site } from "@/lib/site";
 import { skillGroups } from "@/lib/skills";
@@ -74,6 +76,9 @@ function Section({ id, label, children }: { id: string; label: string; children:
 export default async function Home() {
   // From the exchange engine repository; printed inside the name.
   const source = await readFile(join(process.cwd(), "lib/me_order_book.cpp"), "utf8");
+  // And again inside the order book: one stretch of it for each price level.
+  const program = source.slice(source.indexOf("auto MEOrderBook::match")).replace(/\s+/g, " ");
+  const code = Array.from({ length: depth * 2 }, (_, i) => program.slice(i * 120, (i + 1) * 120));
 
   return (
     <main id="main" className="mx-auto max-w-[62rem] px-5 sm:px-8">
@@ -116,6 +121,13 @@ export default async function Home() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section id="exchange" label="Trade on my engine">
+        <p className="mx-auto max-w-[38rem] text-balance pt-6 text-center text-soft">
+          The matching rules from my C++ exchange engine, running in your browser against simulated traders. No real money, real order book.
+        </p>
+        <Exchange code={code} />
       </Section>
 
       <Section id="experience" label="Experience">
