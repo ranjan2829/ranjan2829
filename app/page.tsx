@@ -4,7 +4,9 @@ import { join } from "node:path";
 import type { ReactNode } from "react";
 import { CodePortrait } from "@/components/CodePortrait";
 import { ContactForm } from "@/components/ContactForm";
+import { Exchange } from "@/components/Exchange";
 import { button } from "@/components/ui/button";
+import { depth } from "@/lib/exchange";
 import { education, roles } from "@/lib/resume";
 import { site } from "@/lib/site";
 import { skillGroups } from "@/lib/skills";
@@ -74,6 +76,9 @@ function Section({ id, label, children }: { id: string; label: string; children:
 export default async function Home() {
   // From the exchange engine repository; printed inside the name.
   const source = await readFile(join(process.cwd(), "lib/me_order_book.cpp"), "utf8");
+  // And again inside the order book: one stretch of it for each price level.
+  const program = source.slice(source.indexOf("auto MEOrderBook::match")).replace(/\s+/g, " ");
+  const code = Array.from({ length: depth * 2 }, (_, i) => program.slice(i * 120, (i + 1) * 120));
 
   return (
     <main id="main" className="mx-auto max-w-[62rem] px-5 sm:px-8">
@@ -82,10 +87,9 @@ export default async function Home() {
         <CodePortrait word={site.name} source={source} className="w-56 lg:w-72" />
         <div>
           <p className="mx-auto max-w-[38rem] text-balance text-[1.375rem] leading-[1.45] tracking-[-0.022em]">
-            AI and fintech engineer. I lead AI infrastructure at{" "}
-            <a href="https://www.allocations.com" {...out} className="link">Allocations</a>, a FINRA-regulated firm managing $5B
-            in client assets. Before that I built trading agents that held their own wallets at{" "}
-            <a href="https://gigabrain.gg" {...out} className="link">GigaBrain</a>.
+            AI and fintech engineer. I build systems that move money and the AI agents that work on them. My products are{" "}
+            <a href="https://ledgerfundhq.com" {...out} className="link">LedgerFund</a>, a ledger for funds and fintechs, and{" "}
+            <a href="https://useagentvault.com" {...out} className="link">AgentVault</a>, shared memory for AI agents.
           </p>
           <p className="mt-4 text-soft">Dubai and Pune. Open to AI infrastructure roles in Dubai or remote.</p>
           <nav aria-label="Primary" className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-5">
@@ -117,6 +121,13 @@ export default async function Home() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section id="exchange" label="Trade on my engine">
+        <p className="mx-auto max-w-[38rem] text-balance pt-6 text-center text-soft">
+          The matching rules from my C++ exchange engine, running in your browser against simulated traders. No real money, real order book.
+        </p>
+        <Exchange code={code} />
       </Section>
 
       <Section id="experience" label="Experience">
