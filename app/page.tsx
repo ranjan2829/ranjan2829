@@ -82,10 +82,9 @@ export default async function Home() {
         <CodePortrait word={site.name} source={source} className="w-56 lg:w-72" />
         <div>
           <p className="mx-auto max-w-[38rem] text-balance text-[1.375rem] leading-[1.45] tracking-[-0.022em]">
-            AI and fintech engineer. I lead AI infrastructure at{" "}
-            <a href="https://www.allocations.com" {...out} className="link">Allocations</a>, a FINRA-regulated firm managing $5B
-            in client assets. Before that I built trading agents that held their own wallets at{" "}
-            <a href="https://gigabrain.gg" {...out} className="link">GigaBrain</a>.
+            AI and fintech engineer. I build systems that move money and the AI agents that work on them. My products are{" "}
+            <a href="https://ledgerfundhq.com" {...out} className="link">LedgerFund</a>, a ledger for funds and fintechs, and{" "}
+            <a href="https://useagentvault.com" {...out} className="link">AgentVault</a>, shared memory for AI agents.
           </p>
           <p className="mt-4 text-soft">Dubai and Pune. Open to AI infrastructure roles in Dubai or remote.</p>
           <nav aria-label="Primary" className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-5">
