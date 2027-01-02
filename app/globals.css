@@ -107,6 +107,11 @@
     }
   }
 
+  /* The ASCII skyline rises out of the ground on load. */
+  .ascii {
+    animation: rise 1600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
   /* How far down the page you are, under the header. */
   .progress {
     display: none;
@@ -172,6 +177,15 @@
 @keyframes tick {
   from {
     stroke-dashoffset: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { AsciiSkyline } from "@/components/AsciiSkyline";
 import { ContactForm } from "@/components/ContactForm";
 import { button } from "@/components/ui/button";
 import { Skyline } from "@/components/Skyline";
@@ -97,8 +98,8 @@ export default function Home() {
 
       <main id="main">
         <div className="wrap pb-20 pt-4 lg:pb-28">
-          <div className="overflow-hidden rounded-2xl bg-accent pt-8 sm:pt-10">
-            <Skyline className="-mb-0.5 w-[94%] brightness-125 saturate-[1.1] sm:w-[74%]" />
+          <div className="overflow-hidden rounded-2xl bg-accent pt-6">
+            <AsciiSkyline className="w-[94%] sm:w-[84%]" />
           </div>
           <h1 className="display mt-5 text-[clamp(6rem,16vw,14.5rem)] leading-[0.86]">
             {site.name}.<span className="sr-only"> AI and fintech engineer</span>
@@ -232,7 +233,7 @@ export default function Home() {
 
       <footer>
         <div className="wrap">
-          <Skyline decorative className="w-full max-w-[72rem]" />
+          <Skyline className="w-full max-w-[72rem]" />
         </div>
         <div className="bg-accent text-paper">
           <div className="wrap flex flex-col items-center pb-8 pt-10">
