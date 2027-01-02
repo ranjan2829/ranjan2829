@@ -32,6 +32,7 @@ function Art({ size, repeat, className }: { size: keyof typeof art; repeat: bool
 /**
  * One continuous skyline of famous landmarks in ASCII, drawn from real photos. They are in true height order,
  * with the Burj Khalifa tallest, but the height differences are reduced so Big Ben stays readable beside it.
+ * The Golden Gate Bridge is drawn in profile instead of traced, because an angled photo of it does not read as ASCII.
  * Phones get fewer, larger characters. `repeat` redraws the first skyline on the page without sending it twice.
  * All photos are public domain (CC0 or PDM):
  * rawpixel.com/image/ 6038250, 3295266, 6078409, 6079284, 6030861 and 3299845;
