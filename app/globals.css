@@ -183,25 +183,6 @@
     }
   }
 
-  /* 200 columns of 0.6em type fill the window. Phones see the middle 125. */
-  .fuji {
-    container-type: inline-size;
-  }
-
-  .fuji-art {
-    --columns: 125;
-    font-size: calc(100cqw / var(--columns) / 0.6);
-    line-height: 1.2;
-    letter-spacing: 0;
-    font-variant-ligatures: none;
-    margin-left: -30em;
-
-    @media (min-width: 48rem) {
-      --columns: 200;
-      margin-left: 0;
-    }
-  }
-
   .tick {
     stroke-dasharray: 1;
     animation: tick 500ms 120ms cubic-bezier(0.2, 0.8, 0.2, 1) both;

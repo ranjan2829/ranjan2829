@@ -4,9 +4,8 @@ import { join } from "node:path";
 import type { ReactNode } from "react";
 import { CodePortrait } from "@/components/CodePortrait";
 import { ContactForm } from "@/components/ContactForm";
-import { Fuji } from "@/components/Fuji";
 import { button } from "@/components/ui/button";
-import { Skylines } from "@/components/Skylines";
+import { Skyline } from "@/components/Skyline";
 import { education, roles } from "@/lib/resume";
 import { site } from "@/lib/site";
 import { skillGroups } from "@/lib/skills";
@@ -79,8 +78,9 @@ export default async function Home() {
 
   return (
     <>
+    <Skyline />
     <main id="main" className="mx-auto max-w-[62rem] px-5 sm:px-8">
-      <header className="flex flex-col items-center gap-10 pb-24 pt-12 text-center lg:gap-12 lg:pb-32 lg:pt-16">
+      <header className="flex flex-col items-center relative -mt-[2.5vw] gap-10 pb-24 text-center lg:gap-12 lg:pb-32">
         <h1 className="sr-only">{site.name}, AI and fintech engineer</h1>
         <CodePortrait word={site.name} source={source} className="w-full" />
         <div>
@@ -201,8 +201,9 @@ export default async function Home() {
         <p className="mt-6 text-center"><a href={`mailto:${site.email}`} className="link">{site.email}</a></p>
       </Section>
     </main>
-    <Skylines />
-    <Fuji />
+    <footer>
+      <Skyline water />
+    </footer>
     </>
   );
 }
