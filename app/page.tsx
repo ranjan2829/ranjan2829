@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { ReactNode } from "react";
 import { CodePortrait } from "@/components/CodePortrait";
 import { ContactForm } from "@/components/ContactForm";
+import { Fuji } from "@/components/Fuji";
 import { button } from "@/components/ui/button";
 import { education, roles } from "@/lib/resume";
 import { site } from "@/lib/site";
@@ -76,6 +77,7 @@ export default async function Home() {
   const source = await readFile(join(process.cwd(), "lib/me_order_book.cpp"), "utf8");
 
   return (
+    <>
     <main id="main" className="mx-auto max-w-[62rem] px-5 sm:px-8">
       <header className="flex flex-col items-center gap-10 pb-24 pt-12 text-center lg:gap-12 lg:pb-32 lg:pt-16">
         <h1 className="sr-only">{site.name}, AI and fintech engineer</h1>
@@ -198,5 +200,7 @@ export default async function Home() {
         <p className="mt-6 text-center"><a href={`mailto:${site.email}`} className="link">{site.email}</a></p>
       </Section>
     </main>
+    <Fuji />
+    </>
   );
 }
