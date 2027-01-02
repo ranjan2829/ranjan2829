@@ -77,16 +77,18 @@ export default async function Home() {
 
   return (
     <main id="main" className="mx-auto max-w-[62rem] px-5 sm:px-8">
-      <header className="flex flex-col items-center gap-8 pb-24 pt-16 text-center lg:pb-32 lg:pt-24">
+      <header className="flex flex-col items-center gap-10 pb-24 pt-12 text-center lg:gap-12 lg:pb-32 lg:pt-16">
         <h1 className="sr-only">{site.name}, AI and fintech engineer</h1>
-        <CodePortrait word={site.name} source={source} className="w-56 lg:w-72" />
+        <CodePortrait word={site.name} source={source} className="w-full" />
         <div>
-          <p className="mx-auto max-w-[38rem] text-balance text-[1.375rem] leading-[1.45] tracking-[-0.022em]">
-            AI and fintech engineer. I build systems that move money and the AI agents that work on them. My products are{" "}
-            <a href="https://ledgerfundhq.com" {...out} className="link">LedgerFund</a>, a ledger for funds and fintechs, and{" "}
-            <a href="https://useagentvault.com" {...out} className="link">AgentVault</a>, shared memory for AI agents.
+          <p className="mx-auto max-w-[20ch] text-balance text-[clamp(1.75rem,4.4vw,3rem)] font-semibold leading-[1.12] tracking-[-0.045em] sm:max-w-[26ch]">
+            I build systems that move money and the AI agents that work on them.
           </p>
-          <p className="mt-4 text-soft">Dubai and Pune. Open to AI infrastructure roles in Dubai or remote.</p>
+          <p className="mx-auto mt-6 max-w-[36rem] text-balance text-lg text-soft">
+            AI and fintech engineer behind{" "}
+            <a href="https://ledgerfundhq.com" {...out} className="link text-ink">LedgerFund</a> and{" "}
+            <a href="https://useagentvault.com" {...out} className="link text-ink">AgentVault</a>. Dubai and Pune. Open to AI infrastructure roles in Dubai or remote.
+          </p>
           <nav aria-label="Primary" className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-5">
             <span className="flex w-full justify-center gap-3">
               <a href="#contact" className={button("solid")}>Message me</a>
