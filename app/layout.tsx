@@ -1,11 +1,11 @@
 import { site } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Newsreader } from "next/font/google";
 import "./globals.css";
 import React from "react";
 
 const text = Geist({ subsets: ["latin"], variable: "--face-text", display: "swap" });
-const code = Geist_Mono({ subsets: ["latin"], variable: "--face-code", display: "swap" });
+const serif = Newsreader({ subsets: ["latin"], axes: ["opsz"], variable: "--face-serif", display: "swap" });
 
 const SITE = "https://heyranjan.com";
 
@@ -64,7 +64,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#fbf9f4",
+  themeColor: "#f6f2ea",
 };
 
 const personSchema = {
@@ -89,7 +89,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${text.variable} ${code.variable}`}
+      className={`${text.variable} ${serif.variable}`}
     >
       <head>
         <script
@@ -98,7 +98,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
           Skip to content
         </a>
         {children}

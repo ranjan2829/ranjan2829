@@ -46,9 +46,9 @@ export function ContactForm() {
   };
 
   const panel =
-    "relative flex border border-ink/25 text-left transition-[border-color,box-shadow] duration-200";
+    "relative flex overflow-hidden rounded-2xl border border-ink/25 text-left transition-[border-color,box-shadow] duration-200";
   const action =
-    "group inline-flex h-11 shrink-0 cursor-pointer items-center gap-2.5 bg-ink px-5 font-medium text-paper transition-[background-color,transform] duration-200 hover:bg-ink/85 active:scale-[0.98]";
+    "group inline-flex h-11 shrink-0 cursor-pointer items-center gap-2.5 rounded-full bg-ink px-5 font-medium text-paper transition-[background-color,transform] duration-200 hover:bg-accent active:scale-[0.98]";
 
   if (status === "sent") {
     return (
@@ -99,7 +99,7 @@ export function ContactForm() {
       </div>
 
       <div className="flex items-center justify-between gap-4 p-3 pl-4 sm:pl-5">
-        <p id="contact-problem" aria-live="polite" className={`min-w-0 text-sm ${problem ? "text-alert" : "text-soft"}`}>
+        <p id="contact-problem" aria-live="polite" className={`min-w-0 text-sm ${problem ? "text-accent" : "text-soft"}`}>
           {problem || "Add your email if you want a reply."}{" "}
           {status === "failed" && problem && (
             <a href={`mailto:${site.email}`} className="underline underline-offset-4">
