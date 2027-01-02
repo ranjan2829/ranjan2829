@@ -45,16 +45,16 @@ export function ContactForm() {
     setStatus("failed");
   };
 
-  const panel = "relative flex min-h-80 flex-col items-center justify-between bg-ink p-6 text-center text-paper sm:p-10";
+  const panel =
+    "relative flex border border-ink/25 text-left transition-[border-color,box-shadow] duration-200";
   const action =
-    "group inline-flex h-12 shrink-0 cursor-pointer items-center gap-3 bg-paper px-6 font-medium text-ink transition-[background-color,color,transform] duration-200 hover:bg-pencil hover:text-paper focus-visible:outline-paper active:scale-[0.98]";
-  const large = "text-balance text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.25] tracking-[-0.035em]";
+    "group inline-flex h-11 shrink-0 cursor-pointer items-center gap-2.5 bg-ink px-5 font-medium text-paper transition-[background-color,transform] duration-200 hover:bg-ink/85 active:scale-[0.98]";
 
   if (status === "sent") {
     return (
-      <div role="status" className={panel}>
-        <p className={`${large} flex items-center gap-4`}>
-          <svg aria-hidden viewBox="0 0 24 24" className="size-9" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <div role="status" className={`${panel} items-center justify-between gap-4 p-4 sm:p-5`}>
+        <p className="flex items-center gap-3 text-lg font-medium">
+          <svg aria-hidden viewBox="0 0 24 24" className="size-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.75">
             <path d="M3 12.5 9.5 19 21 5.5" pathLength={1} className="tick" />
           </svg>
           Sent. Thank you.
@@ -77,7 +77,7 @@ export function ContactForm() {
       }}
       noValidate
       aria-label="Message Ranjan"
-      className={panel}
+      className={`${panel} flex-col focus-within:border-ink focus-within:shadow-[0_0_0_1px_var(--ink)]`}
     >
       <textarea
         ref={messageRef}
@@ -85,10 +85,11 @@ export function ContactForm() {
         aria-label="Message"
         aria-invalid={Boolean(problem) && status === "idle" ? true : undefined}
         aria-describedby="contact-problem"
-        placeholder="Write me a message. Add your email if you want a reply."
+        placeholder="Write me a message"
+        rows={3}
         maxLength={maxMessage}
         onChange={() => problem && setProblem("")}
-        className={`${large} min-h-40 w-full resize-none bg-transparent text-center caret-paper [field-sizing:content] placeholder:text-[#a39c8f] focus-visible:outline-none`}
+        className="block max-h-80 min-h-24 w-full resize-none bg-transparent px-4 pt-4 text-lg leading-normal [field-sizing:content] placeholder:text-soft focus-visible:outline-none sm:px-5 sm:pt-5"
       />
 
       {/* Honeypot: hidden from people and screen readers, tempting to bots. */}
@@ -97,9 +98,9 @@ export function ContactForm() {
         <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="mt-6 flex flex-col items-center gap-4">
-        <p id="contact-problem" role="alert" className="min-w-0">
-          {problem}{" "}
+      <div className="flex items-center justify-between gap-4 p-3 pl-4 sm:pl-5">
+        <p id="contact-problem" aria-live="polite" className={`min-w-0 text-sm ${problem ? "text-alert" : "text-soft"}`}>
+          {problem || "Add your email if you want a reply."}{" "}
           {status === "failed" && problem && (
             <a href={`mailto:${site.email}`} className="underline underline-offset-4">
               Email me instead
