@@ -9,7 +9,7 @@
   --rule: #d9d1c3;
   --accent: #b63f22;
   --sand: #e4b48b;
-  --gutter: clamp(1rem, 2.5vw, 2.5rem);
+  --gutter: clamp(1rem, 3vw, 2rem);
 }
 
 @theme inline {
@@ -83,7 +83,7 @@
 
 @utility wrap {
   margin-inline: auto;
-  max-width: 90rem;
+  max-width: 62rem;
   padding-inline: var(--gutter);
 }
 

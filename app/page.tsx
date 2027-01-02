@@ -61,17 +61,14 @@ const projects = [
 ];
 
 const out = { target: "_blank", rel: "noopener noreferrer" };
-const columns = "grid gap-x-8 gap-y-1 grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[16rem_minmax(0,1fr)_12rem]";
+const columns = "grid gap-x-8 gap-y-1 grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[12rem_minmax(0,1fr)_11rem]";
 
 /** One chapter of the page: a large serif title above its content. */
-function Section({ id, title, intro, dark, children }: { id: string; title: string; intro?: string; dark?: boolean; children: ReactNode }) {
+function Section({ id, title, dark, children }: { id: string; title: string; dark?: boolean; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-13 ${dark ? "bg-ink text-paper" : "border-t border-rule"}`}>
-      <div className="wrap py-20 lg:py-32">
-        <div className="mb-12 flex flex-col justify-between gap-6 lg:mb-20 lg:flex-row lg:items-end">
-          <h2 id={`${id}-title`} className="display text-[clamp(2.75rem,6vw,5.5rem)]">{title}</h2>
-          {intro && <p className={`max-w-[30rem] text-pretty text-xl leading-snug ${dark ? "text-paper/70" : "text-soft"}`}>{intro}</p>}
-        </div>
+      <div className="wrap py-16 lg:py-20">
+        <h2 id={`${id}-title`} className="display mb-9 text-center text-[clamp(2.75rem,6vw,4.5rem)] lg:mb-12">{title}</h2>
         {children}
       </div>
     </section>
@@ -96,25 +93,23 @@ export default function Home() {
       </header>
 
       <main id="main">
-        <div className="wrap pb-20 pt-4 lg:pb-28">
-          <div className="overflow-hidden rounded-2xl bg-accent pt-6">
-            <AsciiSkyline className="ascii w-[94%] sm:w-[72%]" />
+        <div className="wrap pb-14 pt-4 lg:pb-16">
+          <div className="overflow-hidden rounded-2xl bg-accent pt-5">
+            <AsciiSkyline className="ascii w-full" />
           </div>
-          <h1 className="display mt-5 text-[clamp(6rem,16vw,14.5rem)] leading-[0.86]">
-            {site.name}.<span className="sr-only"> AI and fintech engineer</span>
-          </h1>
-          <div className="mt-6 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <div>
-              <p className="max-w-[34rem] text-pretty text-xl leading-snug tracking-[-0.015em] sm:text-2xl sm:leading-snug">
-                I build systems that move money and the AI agents that work on them.
-              </p>
-              <p className="mt-3 max-w-[36rem] text-pretty text-soft">
-                AI and fintech engineer behind{" "}
-                <a href="https://ledgerfundhq.com" {...out} className="link text-ink">LedgerFund</a> and{" "}
-                <a href="https://useagentvault.com" {...out} className="link text-ink">AgentVault</a>. Dubai and Pune. Open to AI infrastructure roles in Dubai or remote.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-5">
+          <div className="mt-5 flex flex-col items-center text-center">
+            <h1 className="display text-[clamp(6rem,19vw,14.5rem)] leading-[0.86]">
+              {site.name}<span className="sr-only">, AI and fintech engineer</span>
+            </h1>
+            <p className="mt-6 max-w-[34rem] text-balance text-xl leading-snug tracking-[-0.015em] sm:text-2xl sm:leading-snug">
+              I build systems that move money and the AI agents that work on them.
+            </p>
+            <p className="mt-2 max-w-[36rem] text-balance text-soft">
+              AI and fintech engineer behind{" "}
+              <a href="https://ledgerfundhq.com" {...out} className="link text-ink">LedgerFund</a> and{" "}
+              <a href="https://useagentvault.com" {...out} className="link text-ink">AgentVault</a>. Dubai and Pune. Open to AI infrastructure roles in Dubai or remote.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
               <span className="flex gap-3">
                 <a href="#contact" className={button("solid")}>Message me</a>
                 <a href={site.resume} {...out} className={button("outline")}>Resume</a>
@@ -134,7 +129,7 @@ export default function Home() {
             {products.map((item) => (
               <li key={item.name} className="card relative grid overflow-hidden rounded-2xl border border-rule bg-card lg:grid-cols-[1.7fr_1fr]">
                 <div className="overflow-hidden">
-                  <Image src={item.image} alt={item.alt} sizes="(min-width: 64rem) 55rem, 100vw" className="shot h-full w-full object-cover object-top" />
+                  <Image src={item.image} alt={item.alt} sizes="(min-width: 64rem) 37rem, 100vw" className="shot h-full w-full object-cover object-top" />
                 </div>
                 <div className="flex flex-col justify-end gap-4 p-6 sm:p-9">
                   <h3 className="display text-[clamp(2rem,3vw,2.75rem)]">{item.name}</h3>
@@ -162,7 +157,7 @@ export default function Home() {
                   <span aria-hidden className="plus w-3 text-center text-paper">+</span>
                 </span>
               </summary>
-              <ul className="max-w-[68ch] space-y-2 pb-9 md:ml-[18rem]">
+              <ul className="max-w-[68ch] space-y-2 pb-9 md:ml-[14rem]">
                 {role.highlights.map((point) => (
                   <li key={point} className="text-pretty text-paper/75">{point}</li>
                 ))}
@@ -179,7 +174,7 @@ export default function Home() {
         <Section id="projects" title="Side projects">
           <ul className="grid gap-3 md:grid-cols-5">
             {projects.map((item) => (
-              <li key={item.name} className={`card relative flex min-h-72 flex-col justify-between gap-10 rounded-2xl p-6 sm:p-8 lg:min-h-80 ${item.tone}`}>
+              <li key={item.name} className={`card relative flex min-h-56 flex-col justify-between gap-8 rounded-2xl p-6 sm:p-7 ${item.tone}`}>
                 <div className="flex items-start justify-between gap-6">
                   <h3 className="display text-[clamp(1.75rem,2.6vw,2.5rem)]">
                     <a href={item.href} {...out} className="after:absolute after:inset-0">{item.name}</a>
@@ -226,11 +221,11 @@ export default function Home() {
 
         <Section id="contact" title="Contact">
           <ContactForm />
-          <p className="mt-6"><a href={`mailto:${site.email}`} className="link">{site.email}</a></p>
+          <p className="mt-6 text-center"><a href={`mailto:${site.email}`} className="link">{site.email}</a></p>
         </Section>
       </main>
 
-      <footer className="-mt-8 lg:-mt-20">
+      <footer className="-mt-6 lg:-mt-10">
         <div className="wrap">
           <AsciiSkyline repeat className="w-full max-w-[49rem]" />
         </div>
