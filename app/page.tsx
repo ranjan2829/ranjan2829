@@ -78,7 +78,7 @@ export default async function Home() {
 
   return (
     <>
-    <Skyline decorative className="pt-8" />
+    <Skyline decorative className="pt-3" />
     <main id="main" className="mx-auto max-w-[62rem] px-5 sm:px-8">
       <header className="flex flex-col items-center pt-3 sm:pt-5 gap-10 pb-24 text-center lg:gap-12 lg:pb-32">
         <h1 className="sr-only">{site.name}, AI and fintech engineer</h1>
