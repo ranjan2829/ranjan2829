@@ -4,9 +4,8 @@ import { join } from "node:path";
 import type { ReactNode } from "react";
 import { CodePortrait } from "@/components/CodePortrait";
 import { ContactForm } from "@/components/ContactForm";
-import { Fuji } from "@/components/Fuji";
 import { button } from "@/components/ui/button";
-import { Skylines } from "@/components/Skylines";
+import { Skyline } from "@/components/Skyline";
 import { education, roles } from "@/lib/resume";
 import { site } from "@/lib/site";
 import { skillGroups } from "@/lib/skills";
@@ -201,8 +200,7 @@ export default async function Home() {
         <p className="mt-6 text-center"><a href={`mailto:${site.email}`} className="link">{site.email}</a></p>
       </Section>
     </main>
-    <Skylines />
-    <Fuji />
+    <Skyline />
     </>
   );
 }
