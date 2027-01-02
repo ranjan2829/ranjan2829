@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { AsciiSkyline } from "@/components/AsciiSkyline";
 import { ContactForm } from "@/components/ContactForm";
 import { button } from "@/components/ui/button";
-import { Skyline } from "@/components/Skyline";
 import { education, roles } from "@/lib/resume";
 import { site } from "@/lib/site";
 import { skillGroups } from "@/lib/skills";
@@ -99,7 +98,7 @@ export default function Home() {
       <main id="main">
         <div className="wrap pb-20 pt-4 lg:pb-28">
           <div className="overflow-hidden rounded-2xl bg-accent pt-6">
-            <AsciiSkyline className="w-[94%] sm:w-[84%]" />
+            <AsciiSkyline className="ascii w-[94%] sm:w-[72%]" />
           </div>
           <h1 className="display mt-5 text-[clamp(6rem,16vw,14.5rem)] leading-[0.86]">
             {site.name}.<span className="sr-only"> AI and fintech engineer</span>
@@ -231,14 +230,14 @@ export default function Home() {
         </Section>
       </main>
 
-      <footer>
+      <footer className="-mt-8 lg:-mt-20">
         <div className="wrap">
-          <Skyline className="w-full max-w-[72rem]" />
+          <AsciiSkyline repeat className="w-full max-w-[49rem]" />
         </div>
         <div className="bg-accent text-paper">
-          <div className="wrap flex flex-col items-center pb-8 pt-10">
-            <p aria-hidden className="display pb-[0.12em] text-[clamp(6rem,27vw,26rem)] leading-[0.95]">{site.name}</p>
-            <p className="mt-6 text-sm">{site.locations.join(" and ")}</p>
+          <div className="wrap flex flex-col items-center pb-6 pt-6">
+            <p aria-hidden className="display pb-[0.12em] text-[clamp(6.5rem,19vw,17rem)] leading-[0.95]">{site.name}</p>
+            <p className="mt-3 text-sm">{site.locations.join(" and ")}</p>
           </div>
         </div>
       </footer>
