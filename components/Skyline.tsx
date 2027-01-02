@@ -9,16 +9,14 @@ import Image from "next/image";
  */
 export function Skyline({ decorative = false, className = "" }: { decorative?: boolean; className?: string }) {
   return (
-    <div className={`mx-auto max-w-[62rem] px-5 sm:px-8 ${className}`}>
-      <Image
-        src="/skyline/landmarks.webp"
-        alt={decorative ? "" : "One skyline of the Golden Gate Bridge, Transamerica Pyramid, Empire State Building, London Eye, Big Ben and the Houses of Parliament, Burj Khalifa, Tower Bridge, Tokyo Tower and Tokyo Skytree"}
-        width={2278}
-        height={860}
-        unoptimized
-        loading={decorative ? "eager" : "lazy"}
-        className="pointer-events-none h-auto w-full select-none"
-      />
-    </div>
+    <Image
+      src="/skyline/landmarks.webp"
+      alt={decorative ? "" : "One skyline of the Golden Gate Bridge, Transamerica Pyramid, Empire State Building, London Eye, Big Ben and the Houses of Parliament, Burj Khalifa, Tower Bridge, Tokyo Tower and Tokyo Skytree"}
+      width={2278}
+      height={860}
+      unoptimized
+      loading={decorative ? "lazy" : "eager"}
+      className={`pointer-events-none mx-auto h-auto select-none ${className}`}
+    />
   );
 }
